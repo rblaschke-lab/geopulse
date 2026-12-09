@@ -7,7 +7,7 @@
 // never matches is a precache that does nothing. VERSION below is
 // the single place that changes on a release.
 // ══════════════════════════════════════════════════════════════
-const VERSION    = '3.2.0';
+const VERSION    = '3.3.0';
 const CACHE_NAME = 'geopulse-v' + VERSION;
 const V          = '?v=' + VERSION;
 
@@ -34,6 +34,7 @@ const STATIC_ASSETS = [
   '/today.js' + V,
   '/teacher.js' + V,
   '/timelapse.js' + V,
+  '/cite.js' + V,
   '/tour_library.js' + V,
   '/manual.html'
 ];

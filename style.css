@@ -3141,3 +3141,38 @@ body.tlib-open { overflow: hidden; }
 
 /* No AUDIO button any more (V3.1): the close button keeps the right edge */
 .tour-briefing-header .btn-close-briefing { margin-left: auto; }
+
+/* ── Quellen zitieren (cite.js) ─────────────────────────── */
+.cite-btn {
+    flex: 0 0 auto; width: 26px; height: 26px; margin-right: 6px; padding: 0;
+    background: transparent; border: 1px solid var(--glass-edge); border-radius: 4px;
+    color: rgba(255,255,255,0.5); font-size: 0.65rem; cursor: pointer;
+}
+.cite-btn:hover, .cite-btn:focus-visible { color: var(--amber); border-color: var(--amber-dim); }
+.cite-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+#cite-dialog {
+    position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 100000;
+    width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 0;
+    background: var(--panel-bg); color: #e8eaed; border: 1px solid var(--amber-dim); border-radius: 8px;
+    font-family: 'Share Tech Mono', monospace;
+}
+#cite-dialog::backdrop { background: rgba(0,0,0,0.6); }
+#cite-dialog .cite-inner { padding: 18px 20px; overflow-y: auto; }
+#cite-dialog h2 { margin: 0 0 8px; font-size: 0.95rem; color: var(--amber); letter-spacing: 0.04em; }
+#cite-dialog .cite-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 0.7rem; }
+#cite-dialog .cite-badge { padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; }
+#cite-dialog .cite-live { color: var(--neon-green); }
+#cite-dialog .cite-dataset { color: var(--neon-blue); }
+#cite-dialog .cite-curated { color: var(--amber); }
+#cite-dialog .cite-model { color: #ff8a8a; }
+#cite-dialog .cite-checked { opacity: 0.7; }
+#cite-dialog .cite-note { margin: 0 0 10px; font-size: 0.75rem; line-height: 1.45; opacity: 0.85; }
+#cite-dialog .cite-block { margin: 12px 0; padding: 10px 12px; background: rgba(255,255,255,0.04); border-left: 2px solid var(--amber-dim); }
+#cite-dialog .cite-label { font-size: 0.65rem; opacity: 0.6; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+#cite-dialog .cite-text { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 0.85rem; line-height: 1.5; user-select: text; overflow-wrap: anywhere; }
+#cite-dialog button.cite-copy, #cite-dialog button.cite-close {
+    padding: 6px 14px; min-height: 32px; background: transparent; color: var(--amber);
+    border: 1px solid var(--amber-dim); border-radius: 4px; font: inherit; font-size: 0.75rem; cursor: pointer;
+}
+#cite-dialog button:hover, #cite-dialog button:focus-visible { background: var(--amber-dim); outline: none; }
+#cite-dialog .cite-close { margin-top: 6px; }

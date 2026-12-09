@@ -1,74 +1,2301 @@
 {
-  "meta": {
-    "layer": "Religious Affiliation Today",
-    "source": "Pew Research Center — Religious Composition by Country, 2010-2020",
-    "source_url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
-    "year": 2020,
-    "categories": ["christian", "muslim", "hindu", "buddhist", "jewish", "other", "unaffiliated"],
-    "note": "Shares are rounded whole-percent approximations consistent with the Pew 2020 estimates; country set is curated. Countries not listed are shown without data. 'num' = world-atlas / ISO 3166-1 numeric id used for the map join.",
-    "disclaimer": "Affiliation is not the same as practice or intensity of belief; survey and census methods vary by country."
+ "meta": {
+  "layer": "Religious Affiliation Today",
+  "source": "Pew Research Center — Religious Composition by Country, 2010-2020 (published June 2025)",
+  "source_url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+  "year": 2020,
+  "retrieved": "2026-12-08",
+  "categories": [
+   "christian",
+   "muslim",
+   "hindu",
+   "buddhist",
+   "jewish",
+   "other",
+   "unaffiliated"
+  ],
+  "note": "Shares are Pew's 2020 estimates in percent, rounded to one decimal. Keys and 'num' = world-atlas / ISO 3166-1 numeric id used for the map join. Somaliland is shown with Somalia's figures (Pew reports Somalia as a whole). Kosovo and Somaliland have no numeric id in world-atlas and are joined by name (atlasName).",
+  "disclaimer": "Affiliation is not the same as practice or intensity of belief; survey and census methods vary by country."
+ },
+ "countries": {
+  "100": {
+   "num": 100,
+   "name": "Bulgaria",
+   "top": "christian",
+   "shares": {
+    "christian": 79.5,
+    "muslim": 10.3,
+    "unaffiliated": 10,
+    "other": 0.1
+   }
   },
-  "countries": {
-    "USA": { "num": 840, "name": "United States", "top": "christian", "shares": { "christian": 63, "unaffiliated": 30, "jewish": 2, "muslim": 1, "hindu": 1, "buddhist": 1, "other": 2 } },
-    "CAN": { "num": 124, "name": "Canada", "top": "christian", "shares": { "christian": 53, "unaffiliated": 34, "muslim": 4, "hindu": 2, "buddhist": 2, "jewish": 1, "other": 4 } },
-    "MEX": { "num": 484, "name": "Mexico", "top": "christian", "shares": { "christian": 95, "unaffiliated": 4, "other": 1 } },
-    "BRA": { "num": 76, "name": "Brazil", "top": "christian", "shares": { "christian": 88, "unaffiliated": 9, "other": 3 } },
-    "ARG": { "num": 32, "name": "Argentina", "top": "christian", "shares": { "christian": 85, "unaffiliated": 13, "jewish": 1, "other": 1 } },
-    "COL": { "num": 170, "name": "Colombia", "top": "christian", "shares": { "christian": 92, "unaffiliated": 6, "other": 2 } },
-    "PER": { "num": 604, "name": "Peru", "top": "christian", "shares": { "christian": 94, "unaffiliated": 4, "other": 2 } },
-    "CHL": { "num": 152, "name": "Chile", "top": "christian", "shares": { "christian": 78, "unaffiliated": 19, "other": 3 } },
-    "GBR": { "num": 826, "name": "United Kingdom", "top": "christian", "shares": { "christian": 55, "unaffiliated": 36, "muslim": 6, "hindu": 1, "other": 2 } },
-    "FRA": { "num": 250, "name": "France", "top": "christian", "shares": { "christian": 58, "unaffiliated": 33, "muslim": 6, "jewish": 1, "other": 2 } },
-    "DEU": { "num": 276, "name": "Germany", "top": "christian", "shares": { "christian": 61, "unaffiliated": 33, "muslim": 5, "other": 1 } },
-    "ITA": { "num": 380, "name": "Italy", "top": "christian", "shares": { "christian": 81, "unaffiliated": 15, "muslim": 3, "other": 1 } },
-    "ESP": { "num": 724, "name": "Spain", "top": "christian", "shares": { "christian": 77, "unaffiliated": 19, "muslim": 3, "other": 1 } },
-    "POL": { "num": 616, "name": "Poland", "top": "christian", "shares": { "christian": 93, "unaffiliated": 6, "other": 1 } },
-    "NLD": { "num": 528, "name": "Netherlands", "top": "unaffiliated", "shares": { "unaffiliated": 48, "christian": 44, "muslim": 6, "other": 2 } },
-    "SWE": { "num": 752, "name": "Sweden", "top": "christian", "shares": { "christian": 62, "unaffiliated": 34, "muslim": 3, "other": 1 } },
-    "NOR": { "num": 578, "name": "Norway", "top": "christian", "shares": { "christian": 81, "unaffiliated": 12, "muslim": 4, "other": 3 } },
-    "GRC": { "num": 300, "name": "Greece", "top": "christian", "shares": { "christian": 90, "unaffiliated": 6, "muslim": 3, "other": 1 } },
-    "IRL": { "num": 372, "name": "Ireland", "top": "christian", "shares": { "christian": 88, "unaffiliated": 9, "muslim": 2, "other": 1 } },
-    "PRT": { "num": 620, "name": "Portugal", "top": "christian", "shares": { "christian": 93, "unaffiliated": 5, "other": 2 } },
-    "CZE": { "num": 203, "name": "Czechia", "top": "unaffiliated", "shares": { "unaffiliated": 72, "christian": 26, "other": 2 } },
-    "EST": { "num": 233, "name": "Estonia", "top": "unaffiliated", "shares": { "unaffiliated": 60, "christian": 38, "other": 2 } },
-    "RUS": { "num": 643, "name": "Russia", "top": "christian", "shares": { "christian": 71, "unaffiliated": 16, "muslim": 10, "other": 3 } },
-    "UKR": { "num": 804, "name": "Ukraine", "top": "christian", "shares": { "christian": 84, "unaffiliated": 14, "muslim": 1, "other": 1 } },
-    "NGA": { "num": 566, "name": "Nigeria", "top": "muslim", "shares": { "muslim": 52, "christian": 46, "other": 2 } },
-    "ETH": { "num": 231, "name": "Ethiopia", "top": "christian", "shares": { "christian": 68, "muslim": 30, "other": 2 } },
-    "COD": { "num": 180, "name": "DR Congo", "top": "christian", "shares": { "christian": 95, "muslim": 2, "other": 3 } },
-    "ZAF": { "num": 710, "name": "South Africa", "top": "christian", "shares": { "christian": 78, "unaffiliated": 15, "muslim": 2, "hindu": 1, "other": 4 } },
-    "KEN": { "num": 404, "name": "Kenya", "top": "christian", "shares": { "christian": 85, "muslim": 10, "other": 5 } },
-    "TZA": { "num": 834, "name": "Tanzania", "top": "christian", "shares": { "christian": 60, "muslim": 35, "other": 5 } },
-    "UGA": { "num": 800, "name": "Uganda", "top": "christian", "shares": { "christian": 85, "muslim": 12, "other": 3 } },
-    "EGY": { "num": 818, "name": "Egypt", "top": "muslim", "shares": { "muslim": 90, "christian": 10 } },
-    "MAR": { "num": 504, "name": "Morocco", "top": "muslim", "shares": { "muslim": 99, "christian": 1 } },
-    "DZA": { "num": 12, "name": "Algeria", "top": "muslim", "shares": { "muslim": 98, "christian": 1, "other": 1 } },
-    "SDN": { "num": 729, "name": "Sudan", "top": "muslim", "shares": { "muslim": 91, "christian": 6, "other": 3 } },
-    "SAU": { "num": 682, "name": "Saudi Arabia", "top": "muslim", "shares": { "muslim": 93, "christian": 4, "hindu": 1, "other": 2 } },
-    "ISR": { "num": 376, "name": "Israel", "top": "jewish", "shares": { "jewish": 74, "muslim": 18, "christian": 2, "unaffiliated": 4, "other": 2 } },
-    "IRN": { "num": 364, "name": "Iran", "top": "muslim", "shares": { "muslim": 99, "other": 1 } },
-    "IRQ": { "num": 368, "name": "Iraq", "top": "muslim", "shares": { "muslim": 96, "christian": 1, "other": 3 } },
-    "TUR": { "num": 792, "name": "Turkey", "top": "muslim", "shares": { "muslim": 98, "unaffiliated": 1, "christian": 1 } },
-    "SYR": { "num": 760, "name": "Syria", "top": "muslim", "shares": { "muslim": 92, "christian": 6, "other": 2 } },
-    "AFG": { "num": 4, "name": "Afghanistan", "top": "muslim", "shares": { "muslim": 99, "other": 1 } },
-    "JOR": { "num": 400, "name": "Jordan", "top": "muslim", "shares": { "muslim": 97, "christian": 2, "other": 1 } },
-    "IND": { "num": 356, "name": "India", "top": "hindu", "shares": { "hindu": 79, "muslim": 15, "christian": 2, "buddhist": 1, "other": 3 } },
-    "PAK": { "num": 586, "name": "Pakistan", "top": "muslim", "shares": { "muslim": 96, "hindu": 2, "christian": 2 } },
-    "BGD": { "num": 50, "name": "Bangladesh", "top": "muslim", "shares": { "muslim": 90, "hindu": 9, "other": 1 } },
-    "NPL": { "num": 524, "name": "Nepal", "top": "hindu", "shares": { "hindu": 81, "buddhist": 9, "muslim": 4, "other": 6 } },
-    "LKA": { "num": 144, "name": "Sri Lanka", "top": "buddhist", "shares": { "buddhist": 69, "hindu": 14, "muslim": 10, "christian": 7 } },
-    "IDN": { "num": 360, "name": "Indonesia", "top": "muslim", "shares": { "muslim": 87, "christian": 10, "hindu": 2, "buddhist": 1 } },
-    "MYS": { "num": 458, "name": "Malaysia", "top": "muslim", "shares": { "muslim": 64, "buddhist": 19, "christian": 9, "hindu": 6, "other": 2 } },
-    "PHL": { "num": 608, "name": "Philippines", "top": "christian", "shares": { "christian": 89, "muslim": 6, "other": 5 } },
-    "THA": { "num": 764, "name": "Thailand", "top": "buddhist", "shares": { "buddhist": 92, "muslim": 6, "christian": 1, "other": 1 } },
-    "MMR": { "num": 104, "name": "Myanmar", "top": "buddhist", "shares": { "buddhist": 88, "christian": 6, "muslim": 4, "other": 2 } },
-    "KHM": { "num": 116, "name": "Cambodia", "top": "buddhist", "shares": { "buddhist": 97, "muslim": 2, "other": 1 } },
-    "VNM": { "num": 704, "name": "Vietnam", "top": "other", "shares": { "other": 45, "unaffiliated": 29, "buddhist": 16, "christian": 8, "muslim": 1, "hindu": 1 } },
-    "CHN": { "num": 156, "name": "China", "top": "unaffiliated", "shares": { "unaffiliated": 52, "other": 22, "buddhist": 18, "christian": 5, "muslim": 2, "hindu": 1 } },
-    "JPN": { "num": 392, "name": "Japan", "top": "unaffiliated", "shares": { "unaffiliated": 57, "buddhist": 36, "other": 4, "christian": 2, "muslim": 1 } },
-    "KOR": { "num": 410, "name": "South Korea", "top": "unaffiliated", "shares": { "unaffiliated": 55, "christian": 30, "buddhist": 15 } },
-    "MNG": { "num": 496, "name": "Mongolia", "top": "buddhist", "shares": { "buddhist": 52, "unaffiliated": 39, "muslim": 3, "other": 6 } },
-    "AUS": { "num": 36, "name": "Australia", "top": "christian", "shares": { "christian": 54, "unaffiliated": 34, "muslim": 3, "buddhist": 3, "hindu": 2, "other": 4 } },
-    "NZL": { "num": 554, "name": "New Zealand", "top": "unaffiliated", "shares": { "unaffiliated": 46, "christian": 44, "hindu": 2, "muslim": 2, "buddhist": 2, "other": 4 } }
+  "104": {
+   "num": 104,
+   "name": "Myanmar",
+   "top": "buddhist",
+   "shares": {
+    "christian": 6.1,
+    "muslim": 3.3,
+    "hindu": 0.4,
+    "buddhist": 89.1,
+    "unaffiliated": 0.1,
+    "other": 1
+   }
+  },
+  "108": {
+   "num": 108,
+   "name": "Burundi",
+   "top": "christian",
+   "shares": {
+    "christian": 95,
+    "muslim": 3,
+    "unaffiliated": 1.3,
+    "other": 0.8
+   }
+  },
+  "112": {
+   "num": 112,
+   "name": "Belarus",
+   "top": "christian",
+   "shares": {
+    "christian": 85.1,
+    "muslim": 0.3,
+    "jewish": 0.1,
+    "unaffiliated": 13.8,
+    "other": 0.7
+   }
+  },
+  "116": {
+   "num": 116,
+   "name": "Cambodia",
+   "top": "buddhist",
+   "shares": {
+    "christian": 0.3,
+    "muslim": 2,
+    "buddhist": 97.1,
+    "unaffiliated": 0.1,
+    "other": 0.5
+   }
+  },
+  "120": {
+   "num": 120,
+   "name": "Cameroon",
+   "top": "christian",
+   "shares": {
+    "christian": 69.8,
+    "muslim": 25.2,
+    "unaffiliated": 2.1,
+    "other": 2.9
+   }
+  },
+  "124": {
+   "num": 124,
+   "name": "Canada",
+   "top": "christian",
+   "shares": {
+    "christian": 53.3,
+    "muslim": 4.9,
+    "hindu": 1.5,
+    "buddhist": 1.7,
+    "jewish": 0.9,
+    "unaffiliated": 34.6,
+    "other": 3
+   }
+  },
+  "132": {
+   "num": 132,
+   "name": "Cape Verde",
+   "top": "christian",
+   "shares": {
+    "christian": 78.3,
+    "muslim": 0.3,
+    "unaffiliated": 20.6,
+    "other": 0.8
+   }
+  },
+  "140": {
+   "num": 140,
+   "name": "Central African Republic",
+   "top": "christian",
+   "shares": {
+    "christian": 90.7,
+    "muslim": 6.2,
+    "unaffiliated": 0.5,
+    "other": 2.6
+   }
+  },
+  "144": {
+   "num": 144,
+   "name": "Sri Lanka",
+   "top": "buddhist",
+   "shares": {
+    "christian": 5.6,
+    "muslim": 10.2,
+    "hindu": 14.5,
+    "buddhist": 69.6,
+    "unaffiliated": 0.1
+   }
+  },
+  "148": {
+   "num": 148,
+   "name": "Chad",
+   "top": "muslim",
+   "shares": {
+    "christian": 38.9,
+    "muslim": 56.4,
+    "unaffiliated": 3.1,
+    "other": 1.6
+   }
+  },
+  "152": {
+   "num": 152,
+   "name": "Chile",
+   "top": "christian",
+   "shares": {
+    "christian": 68.3,
+    "muslim": 0.1,
+    "jewish": 0.1,
+    "unaffiliated": 30.3,
+    "other": 1.2
+   }
+  },
+  "156": {
+   "num": 156,
+   "name": "China",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 1.8,
+    "muslim": 1.8,
+    "buddhist": 3.7,
+    "unaffiliated": 89.6,
+    "other": 3
+   }
+  },
+  "158": {
+   "num": 158,
+   "name": "Taiwan",
+   "top": "other",
+   "shares": {
+    "christian": 5.5,
+    "muslim": 0.5,
+    "buddhist": 19.2,
+    "unaffiliated": 23.1,
+    "other": 51.7
+   }
+  },
+  "170": {
+   "num": 170,
+   "name": "Colombia",
+   "top": "christian",
+   "shares": {
+    "christian": 86.2,
+    "unaffiliated": 9.9,
+    "other": 3.8
+   }
+  },
+  "174": {
+   "num": 174,
+   "name": "Comoros",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.5,
+    "muslim": 98.3,
+    "unaffiliated": 0.1,
+    "other": 1.1
+   }
+  },
+  "178": {
+   "num": 178,
+   "name": "Congo, Republic",
+   "top": "christian",
+   "shares": {
+    "christian": 92.2,
+    "muslim": 1.5,
+    "unaffiliated": 5.2,
+    "other": 1.1
+   }
+  },
+  "180": {
+   "num": 180,
+   "name": "Congo, Democratic Republic",
+   "top": "christian",
+   "shares": {
+    "christian": 96.3,
+    "muslim": 1.3,
+    "unaffiliated": 1.2,
+    "other": 1.3
+   }
+  },
+  "188": {
+   "num": 188,
+   "name": "Costa Rica",
+   "top": "christian",
+   "shares": {
+    "christian": 87.9,
+    "jewish": 0.1,
+    "unaffiliated": 10.1,
+    "other": 1.9
+   }
+  },
+  "191": {
+   "num": 191,
+   "name": "Croatia",
+   "top": "christian",
+   "shares": {
+    "christian": 90.9,
+    "muslim": 1.4,
+    "unaffiliated": 6.7,
+    "other": 1.1
+   }
+  },
+  "192": {
+   "num": 192,
+   "name": "Cuba",
+   "top": "christian",
+   "shares": {
+    "christian": 60.7,
+    "muslim": 0.1,
+    "hindu": 0.2,
+    "unaffiliated": 21.6,
+    "other": 17.4
+   }
+  },
+  "196": {
+   "num": 196,
+   "name": "Cyprus",
+   "top": "christian",
+   "shares": {
+    "christian": 67.7,
+    "muslim": 24.4,
+    "hindu": 0.3,
+    "buddhist": 0.6,
+    "unaffiliated": 6.6,
+    "other": 0.5
+   }
+  },
+  "203": {
+   "num": 203,
+   "name": "Czech Republic",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 26.4,
+    "muslim": 0.3,
+    "buddhist": 0.1,
+    "unaffiliated": 72.8,
+    "other": 0.3
+   }
+  },
+  "204": {
+   "num": 204,
+   "name": "Benin",
+   "top": "christian",
+   "shares": {
+    "christian": 53.2,
+    "muslim": 31.4,
+    "unaffiliated": 4.9,
+    "other": 10.5
+   }
+  },
+  "208": {
+   "num": 208,
+   "name": "Denmark",
+   "top": "christian",
+   "shares": {
+    "christian": 76.9,
+    "muslim": 4.2,
+    "hindu": 0.4,
+    "buddhist": 0.7,
+    "jewish": 0.1,
+    "unaffiliated": 16.6,
+    "other": 1
+   }
+  },
+  "214": {
+   "num": 214,
+   "name": "Dominican Republic",
+   "top": "christian",
+   "shares": {
+    "christian": 77.6,
+    "unaffiliated": 19.6,
+    "other": 2.7
+   }
+  },
+  "218": {
+   "num": 218,
+   "name": "Ecuador",
+   "top": "christian",
+   "shares": {
+    "christian": 88.5,
+    "unaffiliated": 8.4,
+    "other": 3
+   }
+  },
+  "222": {
+   "num": 222,
+   "name": "El Salvador",
+   "top": "christian",
+   "shares": {
+    "christian": 87.1,
+    "unaffiliated": 11.9,
+    "other": 1
+   }
+  },
+  "226": {
+   "num": 226,
+   "name": "Equatorial Guinea",
+   "top": "christian",
+   "shares": {
+    "christian": 88.7,
+    "muslim": 4,
+    "jewish": 0.1,
+    "unaffiliated": 5,
+    "other": 2.1
+   }
+  },
+  "231": {
+   "num": 231,
+   "name": "Ethiopia",
+   "top": "christian",
+   "shares": {
+    "christian": 61.6,
+    "muslim": 36.2,
+    "unaffiliated": 0.1,
+    "other": 2.1
+   }
+  },
+  "232": {
+   "num": 232,
+   "name": "Eritrea",
+   "top": "muslim",
+   "shares": {
+    "christian": 46.7,
+    "muslim": 51.7,
+    "unaffiliated": 1.1,
+    "other": 0.6
+   }
+  },
+  "233": {
+   "num": 233,
+   "name": "Estonia",
+   "top": "christian",
+   "shares": {
+    "christian": 52.6,
+    "muslim": 0.6,
+    "hindu": 0.1,
+    "buddhist": 0.2,
+    "jewish": 0.1,
+    "unaffiliated": 43.6,
+    "other": 2.8
+   }
+  },
+  "242": {
+   "num": 242,
+   "name": "Fiji",
+   "top": "christian",
+   "shares": {
+    "christian": 69.5,
+    "muslim": 5.8,
+    "hindu": 24.1,
+    "buddhist": 0.1,
+    "unaffiliated": 0.3,
+    "other": 0.3
+   }
+  },
+  "246": {
+   "num": 246,
+   "name": "Finland",
+   "top": "christian",
+   "shares": {
+    "christian": 72.3,
+    "muslim": 1.6,
+    "hindu": 0.1,
+    "buddhist": 0.3,
+    "jewish": 0.1,
+    "unaffiliated": 25,
+    "other": 0.5
+   }
+  },
+  "250": {
+   "num": 250,
+   "name": "France",
+   "top": "christian",
+   "shares": {
+    "christian": 46.5,
+    "muslim": 9.1,
+    "hindu": 0.1,
+    "buddhist": 0.7,
+    "jewish": 0.7,
+    "unaffiliated": 42.6,
+    "other": 0.3
+   }
+  },
+  "258": {
+   "num": 258,
+   "name": "French Polynesia",
+   "top": "christian",
+   "shares": {
+    "christian": 93.4,
+    "muslim": 0.3,
+    "hindu": 0.1,
+    "buddhist": 0.1,
+    "jewish": 0.1,
+    "unaffiliated": 5,
+    "other": 1
+   }
+  },
+  "262": {
+   "num": 262,
+   "name": "Djibouti",
+   "top": "muslim",
+   "shares": {
+    "christian": 1.1,
+    "muslim": 97.7,
+    "unaffiliated": 1.1,
+    "other": 0.1
+   }
+  },
+  "266": {
+   "num": 266,
+   "name": "Gabon",
+   "top": "christian",
+   "shares": {
+    "christian": 83.7,
+    "muslim": 8.6,
+    "unaffiliated": 5.8,
+    "other": 1.9
+   }
+  },
+  "268": {
+   "num": 268,
+   "name": "Georgia",
+   "top": "christian",
+   "shares": {
+    "christian": 88.2,
+    "muslim": 10.5,
+    "unaffiliated": 1,
+    "other": 0.3
+   }
+  },
+  "270": {
+   "num": 270,
+   "name": "Gambia",
+   "top": "muslim",
+   "shares": {
+    "christian": 2.9,
+    "muslim": 97,
+    "hindu": 0.1
+   }
+  },
+  "275": {
+   "num": 275,
+   "name": "Palestinian territories",
+   "top": "muslim",
+   "shares": {
+    "christian": 1,
+    "muslim": 99
+   }
+  },
+  "276": {
+   "num": 276,
+   "name": "Germany",
+   "top": "christian",
+   "shares": {
+    "christian": 56.2,
+    "muslim": 6.5,
+    "hindu": 0.2,
+    "buddhist": 0.3,
+    "jewish": 0.1,
+    "unaffiliated": 36.1,
+    "other": 0.4
+   }
+  },
+  "288": {
+   "num": 288,
+   "name": "Ghana",
+   "top": "christian",
+   "shares": {
+    "christian": 71.3,
+    "muslim": 19.9,
+    "unaffiliated": 1.1,
+    "other": 7.8
+   }
+  },
+  "296": {
+   "num": 296,
+   "name": "Kiribati",
+   "top": "christian",
+   "shares": {
+    "christian": 97.6,
+    "muslim": 0.1,
+    "unaffiliated": 0.1,
+    "other": 2.2
+   }
+  },
+  "300": {
+   "num": 300,
+   "name": "Greece",
+   "top": "christian",
+   "shares": {
+    "christian": 89.5,
+    "muslim": 5.1,
+    "hindu": 0.1,
+    "unaffiliated": 4.7,
+    "other": 0.5
+   }
+  },
+  "308": {
+   "num": 308,
+   "name": "Grenada",
+   "top": "christian",
+   "shares": {
+    "christian": 87.5,
+    "muslim": 0.4,
+    "hindu": 0.2,
+    "unaffiliated": 5.8,
+    "other": 6.2
+   }
+  },
+  "316": {
+   "num": 316,
+   "name": "Guam",
+   "top": "christian",
+   "shares": {
+    "christian": 94,
+    "buddhist": 1.1,
+    "unaffiliated": 1.8,
+    "other": 3.1
+   }
+  },
+  "320": {
+   "num": 320,
+   "name": "Guatemala",
+   "top": "christian",
+   "shares": {
+    "christian": 92,
+    "unaffiliated": 6,
+    "other": 2
+   }
+  },
+  "324": {
+   "num": 324,
+   "name": "Guinea",
+   "top": "muslim",
+   "shares": {
+    "christian": 11.7,
+    "muslim": 86.8,
+    "buddhist": 0.1,
+    "unaffiliated": 1.3,
+    "other": 0.1
+   }
+  },
+  "328": {
+   "num": 328,
+   "name": "Guyana",
+   "top": "christian",
+   "shares": {
+    "christian": 65.9,
+    "muslim": 6.5,
+    "hindu": 23.4,
+    "unaffiliated": 2.9,
+    "other": 1.2
+   }
+  },
+  "332": {
+   "num": 332,
+   "name": "Haiti",
+   "top": "christian",
+   "shares": {
+    "christian": 88.7,
+    "unaffiliated": 9.4,
+    "other": 1.8
+   }
+  },
+  "340": {
+   "num": 340,
+   "name": "Honduras",
+   "top": "christian",
+   "shares": {
+    "christian": 88.5,
+    "unaffiliated": 9.7,
+    "other": 1.8
+   }
+  },
+  "344": {
+   "num": 344,
+   "name": "Hong Kong",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 18.7,
+    "muslim": 0.3,
+    "hindu": 0.3,
+    "buddhist": 8.4,
+    "unaffiliated": 71.4,
+    "other": 0.9
+   }
+  },
+  "348": {
+   "num": 348,
+   "name": "Hungary",
+   "top": "christian",
+   "shares": {
+    "christian": 72.4,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "buddhist": 0.2,
+    "jewish": 0.1,
+    "unaffiliated": 27,
+    "other": 0.1
+   }
+  },
+  "352": {
+   "num": 352,
+   "name": "Iceland",
+   "top": "christian",
+   "shares": {
+    "christian": 74.9,
+    "muslim": 1.2,
+    "hindu": 0.2,
+    "buddhist": 1.3,
+    "jewish": 0.2,
+    "unaffiliated": 19.8,
+    "other": 2.4
+   }
+  },
+  "356": {
+   "num": 356,
+   "name": "India",
+   "top": "hindu",
+   "shares": {
+    "christian": 2.2,
+    "muslim": 15.2,
+    "hindu": 79.4,
+    "buddhist": 0.7,
+    "other": 2.5
+   }
+  },
+  "360": {
+   "num": 360,
+   "name": "Indonesia",
+   "top": "muslim",
+   "shares": {
+    "christian": 10.3,
+    "muslim": 87,
+    "hindu": 1.6,
+    "buddhist": 0.7,
+    "unaffiliated": 0.1,
+    "other": 0.4
+   }
+  },
+  "364": {
+   "num": 364,
+   "name": "Iran",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.1,
+    "muslim": 99.8,
+    "other": 0.1
+   }
+  },
+  "368": {
+   "num": 368,
+   "name": "Iraq",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.4,
+    "muslim": 99.5,
+    "other": 0.1
+   }
+  },
+  "372": {
+   "num": 372,
+   "name": "Ireland",
+   "top": "christian",
+   "shares": {
+    "christian": 81.2,
+    "muslim": 1.7,
+    "hindu": 0.7,
+    "buddhist": 0.2,
+    "jewish": 0.1,
+    "unaffiliated": 15.6,
+    "other": 0.5
+   }
+  },
+  "376": {
+   "num": 376,
+   "name": "Israel",
+   "top": "jewish",
+   "shares": {
+    "christian": 1.9,
+    "muslim": 14.7,
+    "hindu": 0.2,
+    "jewish": 77,
+    "unaffiliated": 4.4,
+    "other": 1.8
+   }
+  },
+  "380": {
+   "num": 380,
+   "name": "Italy",
+   "top": "christian",
+   "shares": {
+    "christian": 80.5,
+    "muslim": 4.4,
+    "hindu": 0.4,
+    "buddhist": 0.6,
+    "jewish": 0.1,
+    "unaffiliated": 13.3,
+    "other": 0.7
+   }
+  },
+  "384": {
+   "num": 384,
+   "name": "Ivory Coast",
+   "top": "muslim",
+   "shares": {
+    "christian": 44.9,
+    "muslim": 46.3,
+    "unaffiliated": 5.6,
+    "other": 3.2
+   }
+  },
+  "388": {
+   "num": 388,
+   "name": "Jamaica",
+   "top": "christian",
+   "shares": {
+    "christian": 68.6,
+    "unaffiliated": 23.7,
+    "other": 7.6
+   }
+  },
+  "392": {
+   "num": 392,
+   "name": "Japan",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 2.2,
+    "muslim": 0.2,
+    "buddhist": 37.2,
+    "unaffiliated": 57.5,
+    "other": 2.9
+   }
+  },
+  "398": {
+   "num": 398,
+   "name": "Kazakhstan",
+   "top": "muslim",
+   "shares": {
+    "christian": 19.3,
+    "muslim": 77.9,
+    "buddhist": 0.1,
+    "unaffiliated": 2.5,
+    "other": 0.1
+   }
+  },
+  "400": {
+   "num": 400,
+   "name": "Jordan",
+   "top": "muslim",
+   "shares": {
+    "christian": 2.8,
+    "muslim": 97.1
+   }
+  },
+  "404": {
+   "num": 404,
+   "name": "Kenya",
+   "top": "christian",
+   "shares": {
+    "christian": 85.7,
+    "muslim": 10.9,
+    "hindu": 0.1,
+    "unaffiliated": 1.6,
+    "other": 1.7
+   }
+  },
+  "408": {
+   "num": 408,
+   "name": "North Korea",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 0.4,
+    "buddhist": 1.5,
+    "unaffiliated": 72.9,
+    "other": 25.2
+   }
+  },
+  "410": {
+   "num": 410,
+   "name": "South Korea",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 32,
+    "muslim": 0.3,
+    "hindu": 0.1,
+    "buddhist": 19,
+    "unaffiliated": 48.3,
+    "other": 0.3
+   }
+  },
+  "414": {
+   "num": 414,
+   "name": "Kuwait",
+   "top": "muslim",
+   "shares": {
+    "christian": 10.5,
+    "muslim": 80.2,
+    "hindu": 8.5,
+    "buddhist": 0.1,
+    "unaffiliated": 0.2,
+    "other": 0.3
+   }
+  },
+  "417": {
+   "num": 417,
+   "name": "Kyrgyzstan",
+   "top": "muslim",
+   "shares": {
+    "christian": 5.8,
+    "muslim": 91.7,
+    "unaffiliated": 1.2,
+    "other": 1.3
+   }
+  },
+  "418": {
+   "num": 418,
+   "name": "Laos",
+   "top": "buddhist",
+   "shares": {
+    "christian": 1.5,
+    "buddhist": 64.2,
+    "unaffiliated": 0.1,
+    "other": 34.2
+   }
+  },
+  "422": {
+   "num": 422,
+   "name": "Lebanon",
+   "top": "muslim",
+   "shares": {
+    "christian": 27.9,
+    "muslim": 67.8,
+    "other": 4.3
+   }
+  },
+  "426": {
+   "num": 426,
+   "name": "Lesotho",
+   "top": "christian",
+   "shares": {
+    "christian": 97.3,
+    "muslim": 0.2,
+    "unaffiliated": 1.7,
+    "other": 0.7
+   }
+  },
+  "428": {
+   "num": 428,
+   "name": "Latvia",
+   "top": "christian",
+   "shares": {
+    "christian": 77.3,
+    "muslim": 0.7,
+    "buddhist": 0.1,
+    "jewish": 0.2,
+    "unaffiliated": 17,
+    "other": 4.7
+   }
+  },
+  "430": {
+   "num": 430,
+   "name": "Liberia",
+   "top": "christian",
+   "shares": {
+    "christian": 85.2,
+    "muslim": 12.7,
+    "unaffiliated": 1.1,
+    "other": 1
+   }
+  },
+  "434": {
+   "num": 434,
+   "name": "Libya",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.5,
+    "muslim": 99,
+    "hindu": 0.1,
+    "buddhist": 0.3,
+    "other": 0.1
+   }
+  },
+  "440": {
+   "num": 440,
+   "name": "Lithuania",
+   "top": "christian",
+   "shares": {
+    "christian": 92.2,
+    "muslim": 0.1,
+    "unaffiliated": 7.1,
+    "other": 0.6
+   }
+  },
+  "442": {
+   "num": 442,
+   "name": "Luxembourg",
+   "top": "christian",
+   "shares": {
+    "christian": 65.9,
+    "muslim": 1.8,
+    "hindu": 0.4,
+    "buddhist": 0.5,
+    "jewish": 0.5,
+    "unaffiliated": 25.3,
+    "other": 5.7
+   }
+  },
+  "446": {
+   "num": 446,
+   "name": "Macao",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 10.1,
+    "muslim": 0.5,
+    "buddhist": 19.6,
+    "unaffiliated": 67.6,
+    "other": 2.2
+   }
+  },
+  "450": {
+   "num": 450,
+   "name": "Madagascar",
+   "top": "christian",
+   "shares": {
+    "christian": 74.2,
+    "muslim": 1.2,
+    "hindu": 0.1,
+    "unaffiliated": 22.3,
+    "other": 2.2
+   }
+  },
+  "454": {
+   "num": 454,
+   "name": "Malawi",
+   "top": "christian",
+   "shares": {
+    "christian": 87.4,
+    "muslim": 11.6,
+    "hindu": 0.1,
+    "unaffiliated": 0.9,
+    "other": 0.1
+   }
+  },
+  "458": {
+   "num": 458,
+   "name": "Malaysia",
+   "top": "muslim",
+   "shares": {
+    "christian": 9.2,
+    "muslim": 64.1,
+    "hindu": 6.1,
+    "buddhist": 18.9,
+    "unaffiliated": 0.8,
+    "other": 0.9
+   }
+  },
+  "462": {
+   "num": 462,
+   "name": "Maldives",
+   "top": "muslim",
+   "shares": {
+    "christian": 1.6,
+    "muslim": 94.1,
+    "hindu": 2.5,
+    "buddhist": 1.3,
+    "unaffiliated": 0.1,
+    "other": 0.3
+   }
+  },
+  "466": {
+   "num": 466,
+   "name": "Mali",
+   "top": "muslim",
+   "shares": {
+    "christian": 2.6,
+    "muslim": 94.1,
+    "unaffiliated": 2.5,
+    "other": 0.8
+   }
+  },
+  "470": {
+   "num": 470,
+   "name": "Malta",
+   "top": "christian",
+   "shares": {
+    "christian": 88.6,
+    "muslim": 3.6,
+    "hindu": 1.4,
+    "buddhist": 0.6,
+    "jewish": 0.3,
+    "unaffiliated": 5.2,
+    "other": 0.2
+   }
+  },
+  "478": {
+   "num": 478,
+   "name": "Mauritania",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.2,
+    "muslim": 99.2,
+    "unaffiliated": 0.1,
+    "other": 0.5
+   }
+  },
+  "480": {
+   "num": 480,
+   "name": "Mauritius",
+   "top": "hindu",
+   "shares": {
+    "christian": 32.9,
+    "muslim": 17.5,
+    "hindu": 48.3,
+    "buddhist": 0.4,
+    "unaffiliated": 0.8,
+    "other": 0.2
+   }
+  },
+  "484": {
+   "num": 484,
+   "name": "Mexico",
+   "top": "christian",
+   "shares": {
+    "christian": 89.2,
+    "unaffiliated": 10.6,
+    "other": 0.1
+   }
+  },
+  "496": {
+   "num": 496,
+   "name": "Mongolia",
+   "top": "buddhist",
+   "shares": {
+    "christian": 1.3,
+    "muslim": 3.5,
+    "buddhist": 51.1,
+    "unaffiliated": 40.8,
+    "other": 3.2
+   }
+  },
+  "498": {
+   "num": 498,
+   "name": "Moldova",
+   "top": "christian",
+   "shares": {
+    "christian": 99.5,
+    "muslim": 0.2,
+    "unaffiliated": 0.2
+   }
+  },
+  "499": {
+   "num": 499,
+   "name": "Montenegro",
+   "top": "christian",
+   "shares": {
+    "christian": 76,
+    "muslim": 21.3,
+    "unaffiliated": 1.1,
+    "other": 1.5
+   }
+  },
+  "504": {
+   "num": 504,
+   "name": "Morocco",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.1,
+    "muslim": 99.7,
+    "unaffiliated": 0.1,
+    "other": 0.1
+   }
+  },
+  "508": {
+   "num": 508,
+   "name": "Mozambique",
+   "top": "christian",
+   "shares": {
+    "christian": 61.3,
+    "muslim": 19.4,
+    "unaffiliated": 14.3,
+    "other": 4.9
+   }
+  },
+  "512": {
+   "num": 512,
+   "name": "Oman",
+   "top": "muslim",
+   "shares": {
+    "christian": 8.1,
+    "muslim": 81.8,
+    "hindu": 9.5,
+    "buddhist": 0.1,
+    "unaffiliated": 0.1,
+    "other": 0.4
+   }
+  },
+  "516": {
+   "num": 516,
+   "name": "Namibia",
+   "top": "christian",
+   "shares": {
+    "christian": 90.5,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "unaffiliated": 5.6,
+    "other": 3.6
+   }
+  },
+  "524": {
+   "num": 524,
+   "name": "Nepal",
+   "top": "hindu",
+   "shares": {
+    "christian": 1.8,
+    "muslim": 5.1,
+    "hindu": 81.2,
+    "buddhist": 8.2,
+    "other": 3.8
+   }
+  },
+  "528": {
+   "num": 528,
+   "name": "Netherlands",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 35.1,
+    "muslim": 5.5,
+    "hindu": 0.6,
+    "buddhist": 0.3,
+    "jewish": 0.2,
+    "unaffiliated": 54.1,
+    "other": 4.2
+   }
+  },
+  "531": {
+   "num": 531,
+   "name": "Curacao",
+   "top": "christian",
+   "shares": {
+    "christian": 90.6,
+    "muslim": 0.5,
+    "hindu": 2,
+    "buddhist": 0.3,
+    "jewish": 0.2,
+    "unaffiliated": 5.9,
+    "other": 0.4
+   }
+  },
+  "533": {
+   "num": 533,
+   "name": "Aruba",
+   "top": "christian",
+   "shares": {
+    "christian": 81.4,
+    "muslim": 0.3,
+    "hindu": 0.3,
+    "buddhist": 0.5,
+    "jewish": 0.4,
+    "unaffiliated": 5.9,
+    "other": 11.2
+   }
+  },
+  "540": {
+   "num": 540,
+   "name": "New Caledonia",
+   "top": "christian",
+   "shares": {
+    "christian": 85.1,
+    "muslim": 2.8,
+    "buddhist": 0.6,
+    "unaffiliated": 10.5,
+    "other": 1
+   }
+  },
+  "548": {
+   "num": 548,
+   "name": "Vanuatu",
+   "top": "christian",
+   "shares": {
+    "christian": 83.5,
+    "unaffiliated": 1.4,
+    "other": 15.1
+   }
+  },
+  "554": {
+   "num": 554,
+   "name": "New Zealand",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 40.3,
+    "muslim": 1.4,
+    "hindu": 2.8,
+    "buddhist": 1.2,
+    "jewish": 0.1,
+    "unaffiliated": 51.4,
+    "other": 2.9
+   }
+  },
+  "558": {
+   "num": 558,
+   "name": "Nicaragua",
+   "top": "christian",
+   "shares": {
+    "christian": 84.8,
+    "unaffiliated": 13.3,
+    "other": 1.9
+   }
+  },
+  "562": {
+   "num": 562,
+   "name": "Niger",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.6,
+    "muslim": 98.1,
+    "unaffiliated": 1.2,
+    "other": 0.1
+   }
+  },
+  "566": {
+   "num": 566,
+   "name": "Nigeria",
+   "top": "muslim",
+   "shares": {
+    "christian": 43.4,
+    "muslim": 56.1,
+    "unaffiliated": 0.4,
+    "other": 0.2
+   }
+  },
+  "578": {
+   "num": 578,
+   "name": "Norway",
+   "top": "christian",
+   "shares": {
+    "christian": 71.4,
+    "muslim": 4.1,
+    "hindu": 0.2,
+    "buddhist": 0.7,
+    "jewish": 0.1,
+    "unaffiliated": 22.5,
+    "other": 1
+   }
+  },
+  "583": {
+   "num": 583,
+   "name": "Micronesia, Federated States",
+   "top": "christian",
+   "shares": {
+    "christian": 98.8,
+    "buddhist": 0.1,
+    "unaffiliated": 0.7,
+    "other": 0.4
+   }
+  },
+  "586": {
+   "num": 586,
+   "name": "Pakistan",
+   "top": "muslim",
+   "shares": {
+    "christian": 1.3,
+    "muslim": 96.5,
+    "hindu": 2.1
+   }
+  },
+  "591": {
+   "num": 591,
+   "name": "Panama",
+   "top": "christian",
+   "shares": {
+    "christian": 91.2,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "buddhist": 0.2,
+    "jewish": 0.2,
+    "unaffiliated": 6.2,
+    "other": 2.1
+   }
+  },
+  "598": {
+   "num": 598,
+   "name": "Papua New Guinea",
+   "top": "christian",
+   "shares": {
+    "christian": 99.1,
+    "muslim": 0.1,
+    "unaffiliated": 0.3,
+    "other": 0.5
+   }
+  },
+  "600": {
+   "num": 600,
+   "name": "Paraguay",
+   "top": "christian",
+   "shares": {
+    "christian": 93.5,
+    "unaffiliated": 4.2,
+    "other": 2.2
+   }
+  },
+  "604": {
+   "num": 604,
+   "name": "Peru",
+   "top": "christian",
+   "shares": {
+    "christian": 94.5,
+    "unaffiliated": 5.1,
+    "other": 0.3
+   }
+  },
+  "608": {
+   "num": 608,
+   "name": "Philippines",
+   "top": "christian",
+   "shares": {
+    "christian": 91.5,
+    "muslim": 6.5,
+    "other": 2
+   }
+  },
+  "616": {
+   "num": 616,
+   "name": "Poland",
+   "top": "christian",
+   "shares": {
+    "christian": 91.2,
+    "unaffiliated": 8.6,
+    "other": 0.1
+   }
+  },
+  "620": {
+   "num": 620,
+   "name": "Portugal",
+   "top": "christian",
+   "shares": {
+    "christian": 85.1,
+    "muslim": 0.4,
+    "hindu": 0.2,
+    "buddhist": 0.2,
+    "unaffiliated": 13.8,
+    "other": 0.3
+   }
+  },
+  "624": {
+   "num": 624,
+   "name": "Guinea-Bissau",
+   "top": "muslim",
+   "shares": {
+    "christian": 21.7,
+    "muslim": 56,
+    "unaffiliated": 11.6,
+    "other": 10.7
+   }
+  },
+  "626": {
+   "num": 626,
+   "name": "East Timor",
+   "top": "christian",
+   "shares": {
+    "christian": 99.5,
+    "muslim": 0.3,
+    "unaffiliated": 0.1,
+    "other": 0.1
+   }
+  },
+  "630": {
+   "num": 630,
+   "name": "Puerto Rico",
+   "top": "christian",
+   "shares": {
+    "christian": 88.8,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "buddhist": 0.2,
+    "unaffiliated": 10.4,
+    "other": 0.3
+   }
+  },
+  "634": {
+   "num": 634,
+   "name": "Qatar",
+   "top": "muslim",
+   "shares": {
+    "christian": 12.5,
+    "muslim": 75.9,
+    "hindu": 10.6,
+    "buddhist": 0.2,
+    "unaffiliated": 0.3,
+    "other": 0.4
+   }
+  },
+  "642": {
+   "num": 642,
+   "name": "Romania",
+   "top": "christian",
+   "shares": {
+    "christian": 98.5,
+    "muslim": 0.4,
+    "unaffiliated": 0.9,
+    "other": 0.1
+   }
+  },
+  "643": {
+   "num": 643,
+   "name": "Russia",
+   "top": "christian",
+   "shares": {
+    "christian": 69.9,
+    "muslim": 8.2,
+    "hindu": 0.1,
+    "buddhist": 0.4,
+    "jewish": 0.1,
+    "unaffiliated": 20.2,
+    "other": 1.2
+   }
+  },
+  "646": {
+   "num": 646,
+   "name": "Rwanda",
+   "top": "christian",
+   "shares": {
+    "christian": 97,
+    "muslim": 1.8,
+    "unaffiliated": 1,
+    "other": 0.1
+   }
+  },
+  "662": {
+   "num": 662,
+   "name": "St. Lucia",
+   "top": "christian",
+   "shares": {
+    "christian": 91.7,
+    "muslim": 0.1,
+    "hindu": 0.3,
+    "unaffiliated": 5.9,
+    "other": 2
+   }
+  },
+  "670": {
+   "num": 670,
+   "name": "St. Vincent and the Grenadines",
+   "top": "christian",
+   "shares": {
+    "christian": 86.3,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "unaffiliated": 7.9,
+    "other": 5.6
+   }
+  },
+  "678": {
+   "num": 678,
+   "name": "Sao Tome and Principe",
+   "top": "christian",
+   "shares": {
+    "christian": 84.4,
+    "muslim": 0.1,
+    "unaffiliated": 9.7,
+    "other": 5.8
+   }
+  },
+  "682": {
+   "num": 682,
+   "name": "Saudi Arabia",
+   "top": "muslim",
+   "shares": {
+    "christian": 4.4,
+    "muslim": 92.7,
+    "hindu": 2.6,
+    "buddhist": 0.1,
+    "unaffiliated": 0.1,
+    "other": 0.1
+   }
+  },
+  "686": {
+   "num": 686,
+   "name": "Senegal",
+   "top": "muslim",
+   "shares": {
+    "christian": 2.4,
+    "muslim": 97.6
+   }
+  },
+  "688": {
+   "num": 688,
+   "name": "Serbia",
+   "top": "christian",
+   "shares": {
+    "christian": 91.5,
+    "muslim": 4.4,
+    "unaffiliated": 4
+   }
+  },
+  "690": {
+   "num": 690,
+   "name": "Seychelles",
+   "top": "christian",
+   "shares": {
+    "christian": 94,
+    "muslim": 0.9,
+    "hindu": 1.4,
+    "buddhist": 0.8,
+    "unaffiliated": 2.4,
+    "other": 0.6
+   }
+  },
+  "694": {
+   "num": 694,
+   "name": "Sierra Leone",
+   "top": "muslim",
+   "shares": {
+    "christian": 19.8,
+    "muslim": 80.1
+   }
+  },
+  "702": {
+   "num": 702,
+   "name": "Singapore",
+   "top": "buddhist",
+   "shares": {
+    "christian": 18.8,
+    "muslim": 16.1,
+    "hindu": 5.3,
+    "buddhist": 30.8,
+    "unaffiliated": 19.9,
+    "other": 9.1
+   }
+  },
+  "703": {
+   "num": 703,
+   "name": "Slovakia",
+   "top": "christian",
+   "shares": {
+    "christian": 73.7,
+    "muslim": 0.1,
+    "buddhist": 0.1,
+    "unaffiliated": 25.3,
+    "other": 0.7
+   }
+  },
+  "704": {
+   "num": 704,
+   "name": "Vietnam",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 8.3,
+    "muslim": 0.1,
+    "buddhist": 23,
+    "unaffiliated": 67.7,
+    "other": 0.9
+   }
+  },
+  "705": {
+   "num": 705,
+   "name": "Slovenia",
+   "top": "christian",
+   "shares": {
+    "christian": 65.4,
+    "muslim": 1.6,
+    "unaffiliated": 32.3,
+    "other": 0.6
+   }
+  },
+  "706": {
+   "num": 706,
+   "name": "Somalia",
+   "top": "muslim",
+   "shares": {
+    "muslim": 99.8,
+    "other": 0.1
+   },
+   "atlasName": "Somaliland"
+  },
+  "710": {
+   "num": 710,
+   "name": "South Africa",
+   "top": "christian",
+   "shares": {
+    "christian": 85.3,
+    "muslim": 1.6,
+    "hindu": 1.1,
+    "jewish": 0.1,
+    "unaffiliated": 3.1,
+    "other": 8.9
+   }
+  },
+  "716": {
+   "num": 716,
+   "name": "Zimbabwe",
+   "top": "christian",
+   "shares": {
+    "christian": 87.2,
+    "muslim": 0.5,
+    "unaffiliated": 10.5,
+    "other": 1.7
+   }
+  },
+  "724": {
+   "num": 724,
+   "name": "Spain",
+   "top": "christian",
+   "shares": {
+    "christian": 69.5,
+    "muslim": 3.6,
+    "hindu": 0.1,
+    "unaffiliated": 26.4,
+    "other": 0.4
+   }
+  },
+  "728": {
+   "num": 728,
+   "name": "South Sudan",
+   "top": "christian",
+   "shares": {
+    "christian": 60.5,
+    "muslim": 6.2,
+    "unaffiliated": 0.4,
+    "other": 32.8
+   }
+  },
+  "729": {
+   "num": 729,
+   "name": "Sudan",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.5,
+    "muslim": 98.9,
+    "unaffiliated": 0.6,
+    "other": 0.1
+   }
+  },
+  "732": {
+   "num": 732,
+   "name": "Western Sahara",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.2,
+    "muslim": 99.6,
+    "unaffiliated": 0.3
+   }
+  },
+  "740": {
+   "num": 740,
+   "name": "Suriname",
+   "top": "christian",
+   "shares": {
+    "christian": 52.8,
+    "muslim": 13.1,
+    "hindu": 22.5,
+    "buddhist": 0.4,
+    "unaffiliated": 8.1,
+    "other": 3.1
+   }
+  },
+  "748": {
+   "num": 748,
+   "name": "Eswatini",
+   "top": "christian",
+   "shares": {
+    "christian": 93.2,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "unaffiliated": 6.2,
+    "other": 0.3
+   }
+  },
+  "752": {
+   "num": 752,
+   "name": "Sweden",
+   "top": "christian",
+   "shares": {
+    "christian": 60.8,
+    "muslim": 8.1,
+    "hindu": 0.5,
+    "buddhist": 0.8,
+    "jewish": 0.2,
+    "unaffiliated": 28.9,
+    "other": 0.8
+   }
+  },
+  "756": {
+   "num": 756,
+   "name": "Switzerland",
+   "top": "christian",
+   "shares": {
+    "christian": 61.6,
+    "muslim": 6.1,
+    "hindu": 0.5,
+    "buddhist": 0.6,
+    "jewish": 0.2,
+    "unaffiliated": 30.8,
+    "other": 0.2
+   }
+  },
+  "760": {
+   "num": 760,
+   "name": "Syria",
+   "top": "muslim",
+   "shares": {
+    "christian": 3.8,
+    "muslim": 94.2,
+    "unaffiliated": 2
+   }
+  },
+  "762": {
+   "num": 762,
+   "name": "Tajikistan",
+   "top": "muslim",
+   "shares": {
+    "christian": 1,
+    "muslim": 98.9,
+    "unaffiliated": 0.1
+   }
+  },
+  "764": {
+   "num": 764,
+   "name": "Thailand",
+   "top": "buddhist",
+   "shares": {
+    "christian": 1,
+    "muslim": 4.5,
+    "buddhist": 94.4
+   }
+  },
+  "768": {
+   "num": 768,
+   "name": "Togo",
+   "top": "christian",
+   "shares": {
+    "christian": 56.9,
+    "muslim": 16.1,
+    "unaffiliated": 8,
+    "other": 19
+   }
+  },
+  "776": {
+   "num": 776,
+   "name": "Tonga",
+   "top": "christian",
+   "shares": {
+    "christian": 97.8,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "buddhist": 0.1,
+    "unaffiliated": 0.6,
+    "other": 1.5
+   }
+  },
+  "780": {
+   "num": 780,
+   "name": "Trinidad and Tobago",
+   "top": "christian",
+   "shares": {
+    "christian": 70,
+    "muslim": 5.5,
+    "hindu": 20.6,
+    "unaffiliated": 2.4,
+    "other": 1.4
+   }
+  },
+  "784": {
+   "num": 784,
+   "name": "United Arab Emirates",
+   "top": "muslim",
+   "shares": {
+    "christian": 14.3,
+    "muslim": 72.9,
+    "hindu": 11.8,
+    "buddhist": 0.2,
+    "unaffiliated": 0.3,
+    "other": 0.5
+   }
+  },
+  "788": {
+   "num": 788,
+   "name": "Tunisia",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.2,
+    "muslim": 99.3,
+    "unaffiliated": 0.4
+   }
+  },
+  "792": {
+   "num": 792,
+   "name": "Turkey",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.1,
+    "muslim": 97.1,
+    "buddhist": 0.1,
+    "unaffiliated": 2.5,
+    "other": 0.1
+   }
+  },
+  "795": {
+   "num": 795,
+   "name": "Turkmenistan",
+   "top": "muslim",
+   "shares": {
+    "christian": 5.6,
+    "muslim": 94.3,
+    "unaffiliated": 0.1
+   }
+  },
+  "800": {
+   "num": 800,
+   "name": "Uganda",
+   "top": "christian",
+   "shares": {
+    "christian": 87.7,
+    "muslim": 11.4,
+    "unaffiliated": 0.1,
+    "other": 0.7
+   }
+  },
+  "804": {
+   "num": 804,
+   "name": "Ukraine",
+   "top": "christian",
+   "shares": {
+    "christian": 83.4,
+    "muslim": 0.6,
+    "buddhist": 0.3,
+    "jewish": 0.1,
+    "unaffiliated": 15.1,
+    "other": 0.4
+   }
+  },
+  "807": {
+   "num": 807,
+   "name": "North Macedonia",
+   "top": "christian",
+   "shares": {
+    "christian": 64.7,
+    "muslim": 34.7,
+    "unaffiliated": 0.5,
+    "other": 0.1
+   }
+  },
+  "818": {
+   "num": 818,
+   "name": "Egypt",
+   "top": "muslim",
+   "shares": {
+    "christian": 4.8,
+    "muslim": 95.2
+   }
+  },
+  "826": {
+   "num": 826,
+   "name": "United Kingdom",
+   "top": "christian",
+   "shares": {
+    "christian": 49.4,
+    "muslim": 6.4,
+    "hindu": 1.7,
+    "buddhist": 0.5,
+    "jewish": 0.4,
+    "unaffiliated": 40.2,
+    "other": 1.4
+   }
+  },
+  "834": {
+   "num": 834,
+   "name": "Tanzania",
+   "top": "christian",
+   "shares": {
+    "christian": 64.7,
+    "muslim": 29.9,
+    "unaffiliated": 3.5,
+    "other": 2
+   }
+  },
+  "840": {
+   "num": 840,
+   "name": "United States",
+   "top": "christian",
+   "shares": {
+    "christian": 64,
+    "muslim": 1.2,
+    "hindu": 0.9,
+    "buddhist": 1.3,
+    "jewish": 1.7,
+    "unaffiliated": 29.7,
+    "other": 1.2
+   }
+  },
+  "850": {
+   "num": 850,
+   "name": "U.S. Virgin Islands",
+   "top": "christian",
+   "shares": {
+    "christian": 94.5,
+    "muslim": 0.1,
+    "hindu": 0.4,
+    "jewish": 0.3,
+    "unaffiliated": 4,
+    "other": 0.6
+   }
+  },
+  "854": {
+   "num": 854,
+   "name": "Burkina Faso",
+   "top": "muslim",
+   "shares": {
+    "christian": 28,
+    "muslim": 67.4,
+    "unaffiliated": 0.6,
+    "other": 4
+   }
+  },
+  "858": {
+   "num": 858,
+   "name": "Uruguay",
+   "top": "unaffiliated",
+   "shares": {
+    "christian": 44.5,
+    "muslim": 0.1,
+    "jewish": 0.5,
+    "unaffiliated": 52.4,
+    "other": 2.5
+   }
+  },
+  "860": {
+   "num": 860,
+   "name": "Uzbekistan",
+   "top": "muslim",
+   "shares": {
+    "christian": 2.8,
+    "muslim": 95.6,
+    "unaffiliated": 0.6,
+    "other": 1
+   }
+  },
+  "862": {
+   "num": 862,
+   "name": "Venezuela",
+   "top": "christian",
+   "shares": {
+    "christian": 88.1,
+    "unaffiliated": 9.7,
+    "other": 2.1
+   }
+  },
+  "882": {
+   "num": 882,
+   "name": "Samoa",
+   "top": "christian",
+   "shares": {
+    "christian": 97.6,
+    "unaffiliated": 0.1,
+    "other": 2.2
+   }
+  },
+  "887": {
+   "num": 887,
+   "name": "Yemen",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.1,
+    "muslim": 99.9,
+    "unaffiliated": 0.1
+   }
+  },
+  "894": {
+   "num": 894,
+   "name": "Zambia",
+   "top": "christian",
+   "shares": {
+    "christian": 98.3,
+    "muslim": 0.5,
+    "unaffiliated": 0.1,
+    "other": 1.1
+   }
+  },
+  "004": {
+   "num": 4,
+   "name": "Afghanistan",
+   "top": "muslim",
+   "shares": {
+    "muslim": 99.9,
+    "other": 0.1
+   }
+  },
+  "008": {
+   "num": 8,
+   "name": "Albania",
+   "top": "muslim",
+   "shares": {
+    "christian": 17.8,
+    "muslim": 74.5,
+    "unaffiliated": 7.7
+   }
+  },
+  "012": {
+   "num": 12,
+   "name": "Algeria",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.3,
+    "muslim": 98.4,
+    "unaffiliated": 1.3
+   }
+  },
+  "024": {
+   "num": 24,
+   "name": "Angola",
+   "top": "christian",
+   "shares": {
+    "christian": 93,
+    "muslim": 0.3,
+    "unaffiliated": 6.1,
+    "other": 0.6
+   }
+  },
+  "032": {
+   "num": 32,
+   "name": "Argentina",
+   "top": "christian",
+   "shares": {
+    "christian": 88.5,
+    "muslim": 0.9,
+    "jewish": 0.4,
+    "unaffiliated": 9.2,
+    "other": 1
+   }
+  },
+  "051": {
+   "num": 51,
+   "name": "Armenia",
+   "top": "christian",
+   "shares": {
+    "christian": 97.3,
+    "muslim": 0.3,
+    "unaffiliated": 1.2,
+    "other": 1.2
+   }
+  },
+  "036": {
+   "num": 36,
+   "name": "Australia",
+   "top": "christian",
+   "shares": {
+    "christian": 46.8,
+    "muslim": 3.5,
+    "hindu": 3,
+    "buddhist": 2.6,
+    "jewish": 0.4,
+    "unaffiliated": 42.3,
+    "other": 1.4
+   }
+  },
+  "040": {
+   "num": 40,
+   "name": "Austria",
+   "top": "christian",
+   "shares": {
+    "christian": 68.2,
+    "muslim": 8.3,
+    "hindu": 0.1,
+    "buddhist": 0.3,
+    "jewish": 0.1,
+    "unaffiliated": 22.4,
+    "other": 0.6
+   }
+  },
+  "031": {
+   "num": 31,
+   "name": "Azerbaijan",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.4,
+    "muslim": 94.7,
+    "jewish": 0.1,
+    "unaffiliated": 4.8
+   }
+  },
+  "044": {
+   "num": 44,
+   "name": "Bahamas",
+   "top": "christian",
+   "shares": {
+    "christian": 97.6,
+    "muslim": 0.1,
+    "hindu": 0.1,
+    "unaffiliated": 1.9,
+    "other": 0.3
+   }
+  },
+  "048": {
+   "num": 48,
+   "name": "Bahrain",
+   "top": "muslim",
+   "shares": {
+    "christian": 13.7,
+    "muslim": 74,
+    "hindu": 11.2,
+    "buddhist": 0.2,
+    "unaffiliated": 0.3,
+    "other": 0.6
+   }
+  },
+  "050": {
+   "num": 50,
+   "name": "Bangladesh",
+   "top": "muslim",
+   "shares": {
+    "christian": 0.3,
+    "muslim": 91.1,
+    "hindu": 7.9,
+    "buddhist": 0.6,
+    "other": 0.1
+   }
+  },
+  "052": {
+   "num": 52,
+   "name": "Barbados",
+   "top": "christian",
+   "shares": {
+    "christian": 77.3,
+    "muslim": 0.7,
+    "hindu": 0.5,
+    "buddhist": 0.1,
+    "unaffiliated": 20.1,
+    "other": 1.2
+   }
+  },
+  "056": {
+   "num": 56,
+   "name": "Belgium",
+   "top": "christian",
+   "shares": {
+    "christian": 51,
+    "muslim": 6.8,
+    "hindu": 0.2,
+    "buddhist": 0.2,
+    "jewish": 0.3,
+    "unaffiliated": 39,
+    "other": 2.6
+   }
+  },
+  "084": {
+   "num": 84,
+   "name": "Belize",
+   "top": "christian",
+   "shares": {
+    "christian": 74.4,
+    "muslim": 0.2,
+    "hindu": 0.2,
+    "buddhist": 0.3,
+    "jewish": 0.2,
+    "unaffiliated": 15.6,
+    "other": 9.2
+   }
+  },
+  "064": {
+   "num": 64,
+   "name": "Bhutan",
+   "top": "buddhist",
+   "shares": {
+    "christian": 0.6,
+    "muslim": 0.2,
+    "hindu": 22.5,
+    "buddhist": 74.7,
+    "other": 1.9
+   }
+  },
+  "068": {
+   "num": 68,
+   "name": "Bolivia",
+   "top": "christian",
+   "shares": {
+    "christian": 88.9,
+    "unaffiliated": 9.5,
+    "other": 1.5
+   }
+  },
+  "070": {
+   "num": 70,
+   "name": "Bosnia and Herzegovina",
+   "top": "muslim",
+   "shares": {
+    "christian": 44.7,
+    "muslim": 53.6,
+    "unaffiliated": 1,
+    "other": 0.6
+   }
+  },
+  "072": {
+   "num": 72,
+   "name": "Botswana",
+   "top": "christian",
+   "shares": {
+    "christian": 82.3,
+    "muslim": 0.3,
+    "hindu": 0.1,
+    "buddhist": 0.2,
+    "unaffiliated": 14.7,
+    "other": 2.3
+   }
+  },
+  "076": {
+   "num": 76,
+   "name": "Brazil",
+   "top": "christian",
+   "shares": {
+    "christian": 80.7,
+    "buddhist": 0.1,
+    "unaffiliated": 13.5,
+    "other": 5.7
+   }
+  },
+  "096": {
+   "num": 96,
+   "name": "Brunei",
+   "top": "muslim",
+   "shares": {
+    "christian": 6.7,
+    "muslim": 82.2,
+    "hindu": 1.3,
+    "buddhist": 6.3,
+    "unaffiliated": 0.2,
+    "other": 3.4
+   }
+  },
+  "090": {
+   "num": 90,
+   "name": "Solomon Islands",
+   "top": "christian",
+   "shares": {
+    "christian": 95,
+    "muslim": 0.3,
+    "buddhist": 0.3,
+    "unaffiliated": 0.3,
+    "other": 4
+   }
+  },
+  "XKX": {
+   "num": null,
+   "atlasName": "Kosovo",
+   "name": "Kosovo",
+   "top": "muslim",
+   "shares": {
+    "christian": 5.6,
+    "muslim": 94.3,
+    "unaffiliated": 0.1
+   }
   }
+ }
 }

@@ -42,7 +42,7 @@
 
 | Component | Technology |
 |-----------|------------|
-| Map Engine | [MapLibre GL JS](https://maplibre.org/) V4 |
+| Map Engine | [MapLibre GL JS](https://maplibre.org/) V5 (globe) |
 | Satellite Imagery | Esri World Imagery |
 | Architecture | Vanilla JavaScript (no frameworks, no bundlers) |
 | Hosting | GitHub Pages (static, free) |

@@ -451,7 +451,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     attribution: '&copy; Esri &mdash; NASA / USGS'
                 }
             },
-            layers: [{ id: 'base-map', type: 'raster', source: 'esri-satellite', minzoom: 0, maxzoom: 15 }]
+            layers: [{ id: 'base-map', type: 'raster', source: 'esri-satellite', minzoom: 0, maxzoom: 15 }],
+            // MapLibre >= 5 reads the projection from the style; globe blends into Mercator when zoomed in
+            projection: { type: 'globe' }
         },
         center: [15.0, 48.0], zoom: 2.2, pitch: 0, bearing: 0,
         projection: { type: 'globe' }, 
@@ -1150,7 +1152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // ============================================================
-    // REGIME MAP — Democracy vs Autocracy (Freedom House 2024)
+    // REGIME MAP — Free / Partly Free / Not Free (Freedom House, Freedom in the World 2026)
     // ============================================================
     const regimeMarkers = [];
     const initRegimeMap = () => {
@@ -1158,106 +1160,105 @@ document.addEventListener("DOMContentLoaded", () => {
         // Regime: D=Free Democracy, H=Hybrid/Partly Free, A=Authoritarian
         const countries = [
             // DEMOCRACIES (Free)
-            [-77.04,38.89,'USA','D',83,'Federal republic. Electoral democracy.'],
-            [-3.44,55.38,'UK','D',93,'Parliamentary monarchy.'],
-            [2.35,48.85,'France','D',90,'Republic. Strong institutions.'],
-            [13.38,52.52,'Germany','D',94,'Federal parliamentary republic.'],
-            [12.48,41.89,'Italy','D',89,'Parliamentary republic.'],
-            [2.17,41.39,'Spain','D',90,'Constitutional monarchy.'],
-            [4.89,52.37,'Netherlands','D',98,'Constitutional monarchy.'],
-            [18.07,59.33,'Sweden','D',100,'Constitutional monarchy.'],
-            [10.75,59.91,'Norway','D',100,'Constitutional monarchy.'],
+            [-77.04,38.89,'USA','D',81,'Federal republic. Electoral democracy.'],
+            [-3.44,55.38,'UK','D',92,'Parliamentary monarchy.'],
+            [2.35,48.85,'France','D',89,'Republic. Strong institutions.'],
+            [13.38,52.52,'Germany','D',95,'Federal parliamentary republic.'],
+            [12.48,41.89,'Italy','D',87,'Parliamentary republic.'],
+            [2.17,41.39,'Spain','D',91,'Constitutional monarchy.'],
+            [4.89,52.37,'Netherlands','D',97,'Constitutional monarchy.'],
+            [18.07,59.33,'Sweden','D',99,'Constitutional monarchy.'],
+            [10.75,59.91,'Norway','D',99,'Constitutional monarchy.'],
             [12.57,55.68,'Denmark','D',97,'Constitutional monarchy.'],
             [24.94,60.17,'Finland','D',100,'Republic.'],
-            [-8.61,41.56,'Portugal','D',97,'Republic.'],
+            [-8.61,41.56,'Portugal','D',96,'Republic.'],
             [23.72,37.98,'Greece','D',85,'Republic.'],
-            [19.04,47.5,'Hungary','H',57,'Competitive authoritarian (Orbán).'],
-            [21.01,52.23,'Poland','D',83,'Republic, liberalizing post-2024.'],
-            [14.44,50.08,'Czech Republic','D',94,'Parliamentary republic.'],
-            [17.11,48.15,'Slovakia','H',72,'Populist drift under Fico.'],
-            [26.1,44.44,'Romania','D',84,'Republic.'],
-            [23.32,42.7,'Bulgaria','H',75,'Structural corruption issues.'],
-            [16.37,48.21,'Austria','D',93,'Federal republic.'],
+            [19.04,47.5,'Hungary','H',65,'Competitive authoritarian (Orbán).'],
+            [21.01,52.23,'Poland','D',82,'Republic, liberalizing post-2024.'],
+            [14.44,50.08,'Czech Republic','D',95,'Parliamentary republic.'],
+            [17.11,48.15,'Slovakia','D',88,'Populist drift under Fico.'],
+            [26.1,44.44,'Romania','D',83,'Republic.'],
+            [23.32,42.7,'Bulgaria','D',74,'Structural corruption issues.'],
+            [16.37,48.21,'Austria','D',94,'Federal republic.'],
             [7.45,46.96,'Switzerland','D',96,'Direct democracy.'],
-            [4.34,50.85,'Belgium','D',96,'Federal monarchy.'],
-            [6.13,49.61,'Luxembourg','D',98,'Constitutional monarchy.'],
-            [-6.27,53.33,'Ireland','D',97,'Republic.'],
-            [28.05,53.9,'Belarus','A',11,'Lukashenko dictatorship since 1994.'],
-            [30.52,50.45,'Ukraine','H',61,'Wartime democracy.'],
-            [44.83,41.69,'Georgia','H',60,'Hybrid, GD party backsliding 2024.'],
-            [49.89,40.41,'Azerbaijan','A',14,'Aliyev family dynasty.'],
+            [4.34,50.85,'Belgium','D',95,'Federal monarchy.'],
+            [6.13,49.61,'Luxembourg','D',97,'Constitutional monarchy.'],
+            [-6.27,53.33,'Ireland','D',98,'Republic.'],
+            [28.05,53.9,'Belarus','A',7,'Lukashenko dictatorship since 1994.'],
+            [30.52,50.45,'Ukraine','H',51,'Wartime democracy.'],
+            [44.83,41.69,'Georgia','H',51,'Hybrid, GD party backsliding 2024.'],
+            [49.89,40.41,'Azerbaijan','A',6,'Aliyev family dynasty.'],
             [44.51,40.18,'Armenia','H',54,'Post-revolution fragile democracy.'],
-            [27.56,53.9,'Lithuania','D',93,'Baltic republic.'],
-            [24.11,56.95,'Latvia','D',90,'Baltic republic.'],
-            [25.27,54.69,'Estonia','D',95,'Baltic republic.'],
-            [21.44,41.99,'North Macedonia','H',71,'Reforms ongoing.'],
-            [19.82,41.33,'Albania','H',68,'Reforms toward EU accession.'],
+            [25.28,54.69,'Lithuania','D',90,'Baltic republic.'],
+            [24.11,56.95,'Latvia','D',89,'Baltic republic.'],
+            [24.75,59.44,'Estonia','D',96,'Baltic republic.'],
+            [21.44,41.99,'North Macedonia','H',67,'Reforms ongoing.'],
+            [19.82,41.33,'Albania','H',69,'Reforms toward EU accession.'],
             [18.42,43.86,'Bosnia','H',54,'Fractured ethnic politics.'],
-            [20.46,44.80,'Serbia','H',56,'Vučić populism, media pressure.'],
-            [20.93,42.66,'Kosovo','H',69,'Young democracy.'],
+            [20.46,44.80,'Serbia','H',53,'Vučić populism, media pressure.'],
+            [20.93,42.66,'Kosovo','H',61,'Young democracy.'],
             [19.25,42.44,'Montenegro','H',68,'Long-ruling DPS now in opposition.'],
-            [-79.38,43.65,'Canada','D',99,'Federal parliamentary democracy.'],
-            [151.21,-33.87,'Australia','D',97,'Federal parliamentary democracy.'],
+            [-79.38,43.65,'Canada','D',97,'Federal parliamentary democracy.'],
+            [151.21,-33.87,'Australia','D',94,'Federal parliamentary democracy.'],
             [174.78,-36.87,'New Zealand','D',99,'Parliamentary democracy.'],
             [139.69,35.69,'Japan','D',96,'Constitutional monarchy.'],
             [126.98,37.57,'South Korea','D',83,'Republic.'],
-            [121.5,25.05,'Taiwan','D',94,'De facto democracy.'],
-            [103.82,1.35,'Singapore','H',47,'Dominant party state (PAP).'],
-            [100.52,13.75,'Thailand','H',36,'Military-monitored democracy.'],
-            [-70.67,-33.45,'Chile','D',94,'Republic.'],
-            [-58.4,-34.6,'Argentina','D',83,'Republic.'],
-            [-43.18,-22.91,'Brazil','D',79,'Federal republic.'],
-            [-77.04,38.89,'Colombia','D',67,'Republic, security challenges.'],
-            [-66.86,10.49,'Venezuela','A',16,'Maduro autocracy.'],
-            [-77.04,-12.04,'Peru','H',70,'Democratic dysfunction.'],
-            [-47.93,-15.78,'Bolivia','H',66,'Partial backsliding.'],
+            [121.5,25.05,'Taiwan','D',93,'De facto democracy.'],
+            [103.82,1.35,'Singapore','H',48,'Dominant party state (PAP).'],
+            [100.52,13.75,'Thailand','A',33,'Military-monitored democracy.'],
+            [-70.67,-33.45,'Chile','D',95,'Republic.'],
+            [-58.4,-34.6,'Argentina','D',85,'Republic.'],
+            [-43.18,-22.91,'Brazil','D',73,'Federal republic.'],
+            [-74.08,4.61,'Colombia','D',69,'Republic, security challenges.'],
+            [-66.86,10.49,'Venezuela','A',13,'Maduro autocracy.'],
+            [-77.04,-12.04,'Peru','H',66,'Democratic dysfunction.'],
+            [-68.13,-16.5,'Bolivia','D',69,'Partial backsliding.'],
             // HYBRID / PARTLY FREE
-            [37.61,55.75,'Russia','A',16,'Putin autocracy.'],
-            [32.85,39.93,'Turkey','H',34,'Erdoğan competitive authoritarian.'],
-            [51.43,35.69,'Iran','A',14,'Theocratic republic.'],
-            [44.37,33.34,'Iraq','H',41,'Fragile democracy, militia influence.'],
-            [35.5,38.5,'Syria','A',0,'HTS governance, post-Assad.'],
-            [35.22,31.77,'Israel','D',77,'Democracy, occupation complicates.'],
-            [36.81,3.24,'Ethiopia','H',22,'Authoritarian with formal elections.'],
-            [3.39,6.45,'Nigeria','H',45,'Federal republic, governance issues.'],
-            [31.24,30.06,'Egypt','A',23,'Al-Sisi military state.'],
-            [13.51,2.12,'Niger','A',9,'Military junta 2023.'],
-            [-7.99,12.36,'Guinea','A',6,'Military junta 2021.'],
-            [15.5,32.5,'Sudan','A',5,'SAF/RSF military conflict state.'],
-            [96.0,17.0,'Myanmar','A',5,'Military junta 2021.'],
-            [48.5,37.5,'Kazakhstan','A',24,'Authoritarian, post-Nazarbayev.'],
-            [69.28,41.3,'Uzbekistan','A',17,'Authoritarian.'],
-            [37.88,-6.17,'Kenya','H',57,'Republic.'],
-            [28.28,-25.75,'South Africa','D',79,'Constitutional republic.'],
-            [31.03,-17.83,'Zimbabwe','A',27,'Mnangagwa regime.'],
-            [90.41,23.81,'Bangladesh','H',40,'Sheikh Hasina overthrown 2024.'],
-            [72.88,19.08,'India','D',66,'Largest democracy (backsliding noted).'],
-            [74.35,30.37,'Pakistan','H',38,'Hybrid civil-military.'],
-            [104.93,11.57,'Cambodia','A',24,'Hun family dynasty.'],
-            [102.6,17.97,'Laos','A',14,'Single-party communist.'],
+            [37.61,55.75,'Russia','A',12,'Putin autocracy.'],
+            [32.85,39.93,'Turkey','A',32,'Erdoğan competitive authoritarian.'],
+            [51.43,35.69,'Iran','A',10,'Theocratic republic.'],
+            [44.37,33.34,'Iraq','A',31,'Fragile democracy, militia influence.'],
+            [36.29,33.51,'Syria','A',10,'HTS governance, post-Assad.'],
+            [35.22,31.77,'Israel','D',73,'Democracy, occupation complicates.'],
+            [38.75,9.04,'Ethiopia','A',18,'Authoritarian with formal elections.'],
+            [3.39,6.45,'Nigeria','H',44,'Federal republic, governance issues.'],
+            [31.24,30.06,'Egypt','A',18,'Al-Sisi military state.'],
+            [2.12,13.52,'Niger','A',27,'Military junta 2023.'],
+            [-13.71,9.51,'Guinea','A',28,'Military junta 2021.'],
+            [32.53,15.6,'Sudan','A',1,'SAF/RSF military conflict state.'],
+            [96.0,17.0,'Myanmar','A',4,'Military junta 2021.'],
+            [71.43,51.13,'Kazakhstan','A',23,'Authoritarian, post-Nazarbayev.'],
+            [69.28,41.3,'Uzbekistan','A',12,'Authoritarian.'],
+            [36.82,-1.29,'Kenya','H',49,'Republic.'],
+            [28.28,-25.75,'South Africa','D',81,'Constitutional republic.'],
+            [31.03,-17.83,'Zimbabwe','A',25,'Mnangagwa regime.'],
+            [90.41,23.81,'Bangladesh','H',44,'Sheikh Hasina overthrown 2024.'],
+            [72.88,19.08,'India','H',62,'Largest democracy (backsliding noted).'],
+            [73.04,33.7,'Pakistan','H',32,'Hybrid civil-military.'],
+            [104.93,11.57,'Cambodia','A',22,'Hun family dynasty.'],
+            [102.6,17.97,'Laos','A',13,'Single-party communist.'],
             [105.83,21.03,'Vietnam','A',20,'Single-party communist.'],
             [116.39,39.91,'China','A',9,'CCP single-party state.'],
             [125.73,39.03,'North Korea','A',3,'Kim dynasty totalitarianism.'],
-            [37.62,55.75,'Russia','A',16,'Repeat'],
-            [39.27,17.32,'Eritrea','A',3,'One of world\'s most closed states.'],
-            [57.5,23.6,'Saudi Arabia','A',8,'Absolute monarchy.'],
+            [38.92,15.33,'Eritrea','A',3,'One of world\'s most closed states.'],
+            [46.72,24.64,'Saudi Arabia','A',9,'Absolute monarchy.'],
             [54.37,24.47,'UAE','A',18,'Federation of monarchies.'],
             [51.53,25.29,'Qatar','A',25,'Emirate, press freedoms improving.'],
-            [50.6,26.22,'Bahrain','A',13,'Absolute monarchy.'],
-            [58.59,23.61,'Oman','A',20,'Absolute monarchy.'],
-            [47.48,29.37,'Kuwait','H',36,'Constitutional emirate.'],
-            [35.22,33.36,'Palestine','H',35,'Split: PA (WB) vs Hamas (Gaza).'],
-            [55.27,25.2,'Lebanon','H',43,'Sectarian system, Hezbollah influence.'],
-            [36.82,34.02,'Libya','A',9,'Split governance, militia fragmentation.'],
-            [32.5,14.0,'Algeria','A',34,'Military-guided state.'],
-            [9.54,33.89,'Tunisia','A',37,'Saied dismantled democracy 2021.'],
-            [4.0,13.51,'Cameroon','A',24,'Biya 40-year rule.'],
-            [29.36,-1.0,'DR Congo','A',20,'Fragile state.'],
-            [30.06,-1.94,'Rwanda','A',22,'Kagame authoritarian.'],
-            [85.32,27.72,'Nepal','D',69,'Federal republic.'],
-            [80.0,7.87,'Sri Lanka','H',56,'Democratic recovery post-crisis.'],
-            [46.86,-11.7,'Madagascar','A',37,'Political instability.'],
-            [-4.01,5.36,'Ivory Coast','H',49,'Electoral reforms ongoing.'],
+            [50.6,26.22,'Bahrain','A',12,'Absolute monarchy.'],
+            [58.59,23.61,'Oman','A',24,'Absolute monarchy.'],
+            [47.48,29.37,'Kuwait','A',30,'Constitutional emirate.'],
+            [35.2,31.9,'Palestine','A',22,'Rated separately by Freedom House: West Bank 22, Gaza Strip 2.'],
+            [35.51,33.89,'Lebanon','H',41,'Sectarian system, Hezbollah influence.'],
+            [13.19,32.89,'Libya','A',10,'Split governance, militia fragmentation.'],
+            [3.06,36.78,'Algeria','A',31,'Military-guided state.'],
+            [9.54,33.89,'Tunisia','H',42,'Saied dismantled democracy 2021.'],
+            [11.52,3.86,'Cameroon','A',15,'Biya 40-year rule.'],
+            [15.31,-4.32,'DR Congo','A',18,'Fragile state.'],
+            [30.06,-1.94,'Rwanda','A',21,'Kagame authoritarian.'],
+            [85.32,27.72,'Nepal','H',59,'Federal republic.'],
+            [80.0,7.87,'Sri Lanka','H',63,'Democratic recovery post-crisis.'],
+            [47.52,-18.91,'Madagascar','H',50,'Political instability.'],
+            [-4.01,5.36,'Ivory Coast','H',46,'Electoral reforms ongoing.'],
         ];
 
         const col = { D:'#3399ff', H:'#ffb000', A:'#ff3300' };
@@ -1278,7 +1279,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div style="margin-bottom:4px;"><span style="opacity:.5;font-size:.6rem;">FREEDOM HOUSE SCORE: </span><strong style="color:${c};">${score}/100</strong></div>
                 <div style="font-size:.65rem;opacity:.7;line-height:1.4;">${note}</div>
-                <div style="font-size:.55rem;opacity:.3;margin-top:5px;">Source: Freedom House 2024</div>
+                <div style="font-size:.55rem;opacity:.3;margin-top:5px;">Source: Freedom House, Freedom in the World 2026</div>
                 </div>`);
             const m = new maplibregl.Marker({ element: el, anchor: 'center' })
                 .setLngLat([lon, lat]).setPopup(popup);
@@ -1368,9 +1369,9 @@ document.addEventListener("DOMContentLoaded", () => {
             [26.1,44.44,'Romania','NATO',2004,'US Aegis Ashore missile defense site.'],
             [23.32,42.7,'Bulgaria','NATO',2004,''],
             [16.37,48.21,'Austria','NATO',0,'NEUTRAL — Constitutional neutrality.'],
-            [27.56,53.9,'Lithuania','NATO',2004,'Russia Kaliningrad border.'],
+            [25.28,54.69,'Lithuania','NATO',2004,'Russia Kaliningrad border.'],
             [24.11,56.95,'Latvia','NATO',2004,''],
-            [25.27,54.69,'Estonia','NATO',2004,''],
+            [24.75,59.44,'Estonia','NATO',2004,''],
             [-79.38,43.65,'Canada','NATO',1949,'Founding member. NORAD.'],
             [151.21,-33.87,'Australia','NATO',0,'AUKUS (not NATO). US-UK-AU pact.'],
             [174.78,-36.87,'New Zealand','NATO',0,'Five Eyes. Not AUKUS.'],
@@ -1389,11 +1390,11 @@ document.addEventListener("DOMContentLoaded", () => {
             [28.28,-25.75,'South Africa','BRICS',2010,'Only African founding member.'],
             [51.43,35.69,'Iran','BRICS',2024,'Joined Jan 2024. Sanctioned.'],
             [31.24,30.06,'Egypt','BRICS',2024,'Joined Jan 2024.'],
-            [24.68,59.44,'Ethiopia','BRICS',2024,'Joined Jan 2024.'],
+            [38.75,9.04,'Ethiopia','BRICS',2024,'Joined Jan 2024.'],
             [54.37,24.47,'UAE','BRICS',2024,'Joined 2024. Hedging strategy.'],
             // SCO (Shanghai Cooperation Organisation)
             [69.28,41.3,'Uzbekistan','SCO',2001,''],
-            [74.35,30.37,'Pakistan','SCO',2017,''],
+            [73.04,33.7,'Pakistan','SCO',2017,''],
             [71.43,51.18,'Kazakhstan','SCO',2001,''],
             [74.6,42.87,'Kyrgyzstan','SCO',2001,''],
             [68.75,38.56,'Tajikistan','SCO',2001,''],
@@ -1820,65 +1821,64 @@ document.addEventListener("DOMContentLoaded", () => {
     const initNuclearLayer = () => {
         // Nuclear Power Plants — [lon, lat, name, country, reactors, capacity_gw, status, note]
         const plants = [
-            [35.87,31.82,'Barakah NPP','UAE',4,5.6,'OPERATIONAL','First Arab nuclear power plant. APR-1400 reactors.'],
-            [29.15,48.22,'Zaporizhzhia NPP','Ukraine',6,5.7,'OCCUPIED','Largest in Europe. Russian-occupied since Mar 2022.'],
-            [28.33,54.63,'Ignalina NPP','Lithuania',0,0,'SHUT DOWN','Shut down 2009 (EU requirement). Chernobyl-type reactor.'],
+            [52.23,23.97,'Barakah NPP','UAE',4,5.6,'OPERATIONAL','First Arab nuclear power plant. APR-1400 reactors.'],
+            [34.59,47.51,'Zaporizhzhia NPP','Ukraine',6,5.7,'OCCUPIED','Largest in Europe. Russian-occupied since Mar 2022.'],
+            [26.56,55.6,'Ignalina NPP','Lithuania',0,0,'SHUT DOWN','Shut down 2009 (EU requirement). Chernobyl-type reactor.'],
             [30.1,51.39,'Chernobyl','Ukraine',0,0,'SARCOPHAGUS','Destroyed 1986. New confinement structure 2016.'],
-            [53.97,26.22,'Bushehr NPP','Iran',1,0.95,'OPERATIONAL','Iran\'s only NPP. Russian-built VVER-1000.'],
-            [72.3,21.7,'Kakrapar NPP','India',2,0.44,'OPERATIONAL','PHWR reactors. NPCIL operated.'],
-            [76.4,29.9,'Narora NPP','India',2,0.44,'OPERATIONAL',''],
-            [80.28,12.5,'Madras NPP','India',2,0.44,'OPERATIONAL',''],
-            [74.12,15.42,'Kaiga NPP','India',4,0.88,'OPERATIONAL',''],
-            [76.72,9.2,'Kudankulam NPP','India',2,2.0,'OPERATIONAL','Russian-built. Largest in India.'],
-            [91.95,22.16,'Rooppur NPP','Bangladesh',2,2.4,'BUILDING','Russian Rosatom build. Online ~2025.'],
-            [126.42,35.41,'Hanul NPP','South Korea',6,5.9,'OPERATIONAL',''],
-            [129.38,35.64,'Hanbit NPP','South Korea',6,5.9,'OPERATIONAL',''],
-            [129.31,35.29,'Kori NPP','South Korea',4,4.0,'OPERATIONAL','Oldest SK plant. Kori-1 shut 2017.'],
-            [126.72,37.71,'Wolsong NPP','South Korea',4,2.8,'OPERATIONAL','CANDU heavy water reactors.'],
-            [140.54,41.18,'Higashidori NPP','Japan',1,1.1,'SUSPENDED','Post-Fukushima shutdown.'],
+            [50.89,28.83,'Bushehr NPP','Iran',1,0.95,'OPERATIONAL','Iran\'s only NPP. Russian-built VVER-1000.'],
+            [73.35,21.24,'Kakrapar NPP','India',2,0.44,'OPERATIONAL','PHWR reactors. NPCIL operated.'],
+            [78.41,28.16,'Narora NPP','India',2,0.44,'OPERATIONAL',''],
+            [80.17,12.56,'Madras NPP','India',2,0.44,'OPERATIONAL',''],
+            [74.44,14.86,'Kaiga NPP','India',4,0.88,'OPERATIONAL',''],
+            [77.71,8.17,'Kudankulam NPP','India',2,2.0,'OPERATIONAL','Russian-built. Largest in India.'],
+            [89.05,24.07,'Rooppur NPP','Bangladesh',2,2.4,'BUILDING','Russian Rosatom build. Online ~2025.'],
+            [129.39,37.08,'Hanul NPP','South Korea',6,5.9,'OPERATIONAL',''],
+            [126.42,35.41,'Hanbit NPP','South Korea',6,5.9,'OPERATIONAL',''],
+            [129.29,35.32,'Kori NPP','South Korea',4,4.0,'OPERATIONAL','Oldest SK plant. Kori-1 shut 2017.'],
+            [129.47,35.71,'Wolsong NPP','South Korea',4,2.8,'OPERATIONAL','CANDU heavy water reactors.'],
+            [141.39,41.19,'Higashidori NPP','Japan',1,1.1,'SUSPENDED','Post-Fukushima shutdown.'],
             [141.0,37.42,'Fukushima Daiichi','Japan',0,0,'DECOMMISSION','Meltdown 2011. ~40yr decommission ongoing.'],
-            [136.43,35.72,'Takahama NPP','Japan',4,3.3,'PARTIAL','2 reactors restarted post-Fukushima.'],
-            [136.2,35.55,'Mihama NPP','Japan',1,0.83,'OPERATIONAL',''],
-            [140.38,38.26,'Ōnagawa NPP','Japan',3,2.2,'OPERATIONAL','Restarted 2024.'],
-            [121.63,29.88,'Qinshan NPP','China',9,6.6,'OPERATIONAL','First Chinese-built NPP.'],
-            [120.52,30.44,'Sanmen NPP','China',2,2.5,'OPERATIONAL','First AP1000 globally.'],
-            [113.51,22.76,'Daya Bay NPP','China',2,1.97,'OPERATIONAL','HTR-PM demo reactor adjacent.'],
-            [108.43,21.7,'Fangchenggang NPP','China',2,2.0,'OPERATIONAL','ACPR-1000. Hualong-1 under const.'],
-            [119.45,35.72,'Tianwan NPP','China',6,6.1,'OPERATIONAL','Largest Russian-Chinese cooperation project.'],
-            [121.8,37.7,'Hongyanhe NPP','China',6,6.1,'OPERATIONAL',''],
-            [113.34,22.08,'Taiwan: Maanshan','Taiwan',2,1.9,'RETIRING','Unit 2 retired May 2023. Last plant closing.'],
-            [150.14,35.34,'Tokai Daini','Japan',1,1.1,'SUSPENDED',''],
+            [135.5,35.52,'Takahama NPP','Japan',4,3.3,'PARTIAL','2 reactors restarted post-Fukushima.'],
+            [135.96,35.7,'Mihama NPP','Japan',1,0.83,'OPERATIONAL',''],
+            [141.5,38.4,'Ōnagawa NPP','Japan',3,2.2,'OPERATIONAL','Restarted 2024.'],
+            [120.96,30.44,'Qinshan NPP','China',9,6.6,'OPERATIONAL','First Chinese-built NPP.'],
+            [121.64,29.1,'Sanmen NPP','China',2,2.5,'OPERATIONAL','First AP1000 globally.'],
+            [114.54,22.6,'Daya Bay NPP','China',2,1.97,'OPERATIONAL','HTR-PM demo reactor adjacent.'],
+            [108.56,21.67,'Fangchenggang NPP','China',2,2.0,'OPERATIONAL','ACPR-1000. Hualong-1 under const.'],
+            [119.46,34.69,'Tianwan NPP','China',6,6.1,'OPERATIONAL','Largest Russian-Chinese cooperation project.'],
+            [121.48,39.8,'Hongyanhe NPP','China',6,6.1,'OPERATIONAL',''],
+            [120.75,21.96,'Taiwan: Maanshan','Taiwan',0,0,'SHUT DOWN','Unit 1 shut 2024, Unit 2 May 2025. Taiwan nuclear-free since.'],
+            [140.61,36.47,'Tokai Daini','Japan',1,1.1,'SUSPENDED',''],
             [33.55,36.35,'Akkuyu NPP','Turkey',4,4.8,'BUILDING','Russian Rosatom build. First reactor 2025.'],
             [51.43,35.69,'Iran (all sites)','Iran',1,0.95,'OPERATIONAL','See Bushehr above.'],
-            [27.52,48.09,'Cernavodă NPP','Romania',2,1.4,'OPERATIONAL','CANDU type. Expanding +2 units.'],
-            [30.39,46.84,'South Ukraine NPP','Ukraine',3,3.0,'OPERATIONAL','War threat.'],
-            [33.76,47.83,'Rivne NPP','Ukraine',4,2.8,'OPERATIONAL',''],
-            [30.17,49.84,'Khmelnytskyi NPP','Ukraine',2,2.0,'OPERATIONAL',''],
-            [27.33,48.68,'Pivdennoukrainsk','Ukraine',3,3.0,'OPERATIONAL',''],
-            [37.33,53.26,'Smolensk NPP','Russia',3,3.0,'OPERATIONAL','RBMK reactors (Chernobyl type).'],
-            [33.87,67.46,'Kola NPP','Russia',4,1.76,'OPERATIONAL','Northernmost NPP. Oldest operating.'],
-            [56.75,56.84,'Beloyarsk NPP','Russia',2,0.88,'OPERATIONAL','BN-800 fast breeder reactor.'],
-            [49.22,52.37,'Balakovo NPP','Russia',4,4.0,'OPERATIONAL','Largest in Russia.'],
-            [37.77,55.23,'Novovoronezh NPP','Russia',5,4.1,'OPERATIONAL','VVER-1200 Gen III+ demonstration.'],
-            [34.28,67.45,'Leningrad NPP','Russia',4,4.0,'OPERATIONAL','Also RBMK type. Being replaced.'],
+            [28.06,44.32,'Cernavodă NPP','Romania',2,1.4,'OPERATIONAL','CANDU type. Expanding +2 units.'],
+            [31.22,47.82,'South Ukraine NPP','Ukraine',3,3.0,'OPERATIONAL','War threat.'],
+            [25.89,51.33,'Rivne NPP','Ukraine',4,2.8,'OPERATIONAL',''],
+            [26.64,50.3,'Khmelnytskyi NPP','Ukraine',2,2.0,'OPERATIONAL',''],
+            [33.23,54.17,'Smolensk NPP','Russia',3,3.0,'OPERATIONAL','RBMK reactors (Chernobyl type).'],
+            [32.48,67.47,'Kola NPP','Russia',4,1.76,'OPERATIONAL','Northernmost NPP. Oldest operating.'],
+            [61.32,56.85,'Beloyarsk NPP','Russia',2,0.88,'OPERATIONAL','BN-800 fast breeder reactor.'],
+            [47.96,52.09,'Balakovo NPP','Russia',4,4.0,'OPERATIONAL','Largest in Russia.'],
+            [39.2,51.27,'Novovoronezh NPP','Russia',5,4.1,'OPERATIONAL','VVER-1200 Gen III+ demonstration.'],
+            [29.05,59.85,'Leningrad NPP','Russia',4,4.0,'OPERATIONAL','Also RBMK type. Being replaced.'],
             [54.93,56.81,'Sverdlovsk (Ural)','Russia',1,0.88,'BUILDING',''],
-            [-74.96,41.08,'Indian Point NPP','USA',0,0,'SHUT DOWN','NY plant. Closed 2021.'],
-            [-90.06,34.32,'Grand Gulf NPP','USA',1,1.3,'OPERATIONAL',''],
-            [-84.06,41.97,'Davis-Besse','USA',1,0.89,'OPERATIONAL','Near-miss events history.'],
-            [-76.27,40.26,'Three Mile Island','USA',0,0,'RESTARTING','TMI Unit 1 restarting 2028 (Microsoft contract).'],
-            [-77.79,34.8,'Brunswick NPP','USA',2,1.9,'OPERATIONAL',''],
-            [-80.27,32.14,'Virgil C. Summer','USA',1,0.97,'OPERATIONAL',''],
-            [-81.12,33.33,'Oconee NPP','USA',3,2.6,'OPERATIONAL',''],
-            [-88.07,44.32,'Point Beach NPP','USA',2,1.0,'OPERATIONAL',''],
-            [-1.58,53.82,'Sellafield','UK',0,0,'DECOMMISSION','Largest nuclear site in Europe. Contamination risk.'],
-            [-3.04,54.41,'Heysham NPP','UK',4,2.5,'OPERATIONAL','AGR reactors.'],
-            [-4.72,53.41,'Wylfa NPP','UK',0,0,'SHUT DOWN','Magnox plant. Site for new Wylfa Newydd.'],
-            [1.47,43.56,'Golfech NPP','France',2,2.7,'OPERATIONAL',''],
-            [4.73,43.78,'Marcoule / Tricastin','France',4,3.6,'OPERATIONAL',''],
-            [0.63,46.97,'Civaux NPP','France',2,2.7,'OPERATIONAL','Newest French plant.'],
-            [6.02,47.33,'Bugey + Cruas NPP','France',4,2.6,'OPERATIONAL',''],
-            [8.04,47.91,'Leibstadt NPP','Switzerland',1,1.2,'OPERATIONAL',''],
-            [7.59,47.52,'Beznau NPP','Switzerland',2,0.73,'OPERATIONAL','Oldest operational NPP in world (1969).'],
+            [-73.95,41.27,'Indian Point NPP','USA',0,0,'SHUT DOWN','NY plant. Closed 2021.'],
+            [-91.05,32.01,'Grand Gulf NPP','USA',1,1.3,'OPERATIONAL',''],
+            [-83.09,41.6,'Davis-Besse','USA',1,0.89,'OPERATIONAL','Near-miss events history.'],
+            [-76.72,40.15,'Three Mile Island','USA',0,0,'RESTARTING','TMI Unit 1 restarting 2028 (Microsoft contract).'],
+            [-78.01,33.96,'Brunswick NPP','USA',2,1.9,'OPERATIONAL',''],
+            [-81.32,34.3,'Virgil C. Summer','USA',1,0.97,'OPERATIONAL',''],
+            [-82.9,34.79,'Oconee NPP','USA',3,2.6,'OPERATIONAL',''],
+            [-87.54,44.28,'Point Beach NPP','USA',2,1.0,'OPERATIONAL',''],
+            [-3.49,54.42,'Sellafield','UK',0,0,'DECOMMISSION','Largest nuclear site in Europe. Contamination risk.'],
+            [-2.92,54.03,'Heysham NPP','UK',4,2.5,'OPERATIONAL','AGR reactors.'],
+            [-4.48,53.42,'Wylfa NPP','UK',0,0,'SHUT DOWN','Magnox plant. Site for new Wylfa Newydd.'],
+            [0.84,44.11,'Golfech NPP','France',2,2.7,'OPERATIONAL',''],
+            [4.73,44.33,'Marcoule / Tricastin','France',4,3.6,'OPERATIONAL',''],
+            [0.65,46.46,'Civaux NPP','France',2,2.7,'OPERATIONAL','Newest French plant.'],
+            [5.27,45.8,'Bugey + Cruas NPP','France',4,2.6,'OPERATIONAL',''],
+            [8.18,47.6,'Leibstadt NPP','Switzerland',1,1.2,'OPERATIONAL',''],
+            [8.23,47.55,'Beznau NPP','Switzerland',2,0.73,'OPERATIONAL','Oldest operational NPP in world (1969).'],
             [-112.86, 33.38, 'Palo Verde', 'USA', 3, 3.9, 'OPERATIONAL', 'Largest US power plant by net generation.'],
             [-87.11, 34.70, 'Browns Ferry', 'USA', 3, 3.4, 'OPERATIONAL', 'Tennessee Valley Authority.'],
             [-76.26, 39.75, 'Peach Bottom', 'USA', 2, 2.7, 'OPERATIONAL', 'Operated by Constellation.'],
@@ -1975,7 +1975,7 @@ document.addEventListener("DOMContentLoaded", () => {
             [-3.44,55.38,'UK',225,'Trident SLBM. Increasing cap to 260 (2021 review).'],
             [2.35,48.85,'France',290,'Independent deterrent. ASMP-A cruise + M51 SLBM.'],
             [72.88,19.08,'India',172,'Growing program. Agni-V ICBM capability.'],
-            [74.35,30.37,'Pakistan',170,'Rival program. Ghauri/Shaheen missiles. F-16 nuclear role.'],
+            [73.04,33.7,'Pakistan',170,'Rival program. Ghauri/Shaheen missiles. F-16 nuclear role.'],
             [35.22,31.77,'Israel',90,'Undeclared. Jericho III ICBM. Dimona facility.'],
             [125.73,39.03,'North Korea',50,'Estimated 40-60. ICBM Hwasong-17 can reach continental USA.'],
         ];
@@ -2922,7 +2922,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const volcanoes = [
             [14.43,40.82,'Vesuvius','Italy','1281m','Last erupted 1944. Threatens 3M+ people in Naples.'],
             [15.21,37.73,'Mount Etna','Italy','3357m','Europe\'s most active. Erupts almost continuously.'],
-            [14.96,38.79,'Stromboli','Italy','924m','Active for 2,000+ years.'],
+            [15.22,38.8,'Stromboli','Italy','924m','Active for 2,000+ years.'],
             [-17.83,28.57,'Cumbre Vieja','Spain','2426m','2021 eruption destroyed 3,000 buildings.'],
             [-155.29,19.41,'Kilauea','USA (Hawaii)','1247m','One of most active. 2018 eruption destroyed 700 homes.'],
             [-122.20,46.20,'Mount St. Helens','USA','2549m','1980 eruption killed 57. VEI-5.'],
@@ -2975,13 +2975,13 @@ document.addEventListener("DOMContentLoaded", () => {
             [30.10,51.39,'Chernobyl','Ukraine','1986','RBMK-1000 meltdown. 350,000 evacuated. 30km Exclusion Zone.','CRITICAL'],
             [141.03,37.42,'Fukushima Daiichi','Japan','2011','3 reactor meltdowns after tsunami. 154,000 evacuated.','CRITICAL'],
             [-76.72,40.17,'Three Mile Island','USA','1979','Partial meltdown Unit 2. Led to major US nuclear reforms.','HIGH'],
-            [30.07,46.59,'Kyshtym/Mayak','Russia','1957','3rd worst nuclear disaster (INES-6). Plutonium explosion.','HIGH'],
-            [-1.19,54.42,'Windscale (Sellafield)','UK','1957','Graphite fire. Europe\'s most contaminated site.','MODERATE'],
-            [140.71,41.18,'Tokaimura','Japan','1999','Criticality accident. 2 workers died from radiation.','MODERATE'],
-            [26.97,65.01,'Semipalatinsk','Kazakhstan','1949-89','456 nuclear tests. 1.5M people exposed.','CRITICAL'],
+            [60.78,55.7,'Kyshtym/Mayak','Russia','1957','3rd worst nuclear disaster (INES-6). Plutonium explosion.','HIGH'],
+            [-3.49,54.42,'Windscale (Sellafield)','UK','1957','Graphite fire. Europe\'s most contaminated site.','MODERATE'],
+            [140.55,36.48,'Tokaimura','Japan','1999','Criticality accident. 2 workers died from radiation.','MODERATE'],
+            [77.78,50.38,'Semipalatinsk','Kazakhstan','1949-89','456 nuclear tests. 1.5M people exposed.','CRITICAL'],
             [-116.05,37.07,'Nevada Test Site','USA','1951-92','928 nuclear tests. Downwinders exposed.','HIGH'],
-            [166.35,11.58,'Bikini Atoll','Marshall Islands','1946-58','67 US nuclear tests. Still uninhabitable.','CRITICAL'],
-            [-149.00,-21.10,'Moruroa Atoll','French Polynesia','1966-96','193 French nuclear tests.','HIGH'],
+            [165.4,11.6,'Bikini Atoll','Marshall Islands','1946-58','67 US nuclear tests. Still uninhabitable.','CRITICAL'],
+            [-138.92,-21.83,'Moruroa Atoll','French Polynesia','1966-96','193 French nuclear tests.','HIGH'],
         ];
         const sevColors = { CRITICAL: '#ff0000', HIGH: '#ff6600', MODERATE: '#ffb000' };
         sites.forEach(([lon, lat, name, country, year, note, severity]) => {
@@ -3092,9 +3092,9 @@ document.addEventListener("DOMContentLoaded", () => {
         [-8.2,53.4,'Ireland'],[14.5,46.1,'Slovenia'],[15.2,45.1,'Croatia'],
         [17.7,44.2,'Bosnia'],[20.1,41.1,'Albania'],[21.0,41.5,'N. Macedonia'],
         [-1.5,12.3,'Burkina Faso'],[-1.2,7.9,'Ghana'],[-5.5,7.5,"Côte d'Ivoire"],
-        [-14.5,14.5,'Senegal'],[-11.8,10.0,'Guinea'],[1.7,12.3,'Niger'],
+        [-14.5,14.5,'Senegal'],[-11.8,10.0,'Guinea'],[9.4,17.4,'Niger'],
         [15.2,6.6,'Central African Rep.'],[11.6,6.0,'Cameroon'],
-        [46.2,5.2,'Somalia'],[30.1,15.4,'Sudan'],[32.3,3.0,'South Sudan'],
+        [46.2,5.2,'Somalia'],[30.1,15.4,'Sudan'],[30.2,7.3,'South Sudan'],
         [34.3,31.5,'Israel'],[35.5,33.9,'Lebanon'],[38.9,35.0,'Syria'],
         [35.9,31.9,'Jordan'],[47.5,29.3,'Kuwait'],[50.6,26.0,'Bahrain'],
         [51.2,25.3,'Qatar'],[56.1,21.5,'Oman'],[27.9,47.4,'Moldova'],
@@ -3158,8 +3158,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Colour = largest religious group per country. Descriptive only.
     // ============================================================
     const RELIGION_COLORS = {
-        christian: '#6a8ec9', muslim: '#4c9a7a', hindu: '#d98a3d', buddhist: '#d4b24a',
-        jewish: '#7d6bb0', unaffiliated: '#9aa3ad', other: '#b06a72'
+        // christian/unaffiliated were near-identical over satellite imagery: stronger blue, lighter grey
+        christian: '#3d78d8', muslim: '#4c9a7a', hindu: '#d98a3d', buddhist: '#d4b24a',
+        jewish: '#7d6bb0', unaffiliated: '#d7dbe0', other: '#b06a72'
     };
     const RELIGION_LABELS = {
         en: { christian: 'Christian', muslim: 'Muslim', hindu: 'Hindu', buddhist: 'Buddhist', jewish: 'Jewish', unaffiliated: 'Unaffiliated', other: 'Other religions' },
@@ -3205,7 +3206,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .map(k => ({ k, v: rec.shares[k] || 0 }))
                 .filter(r => r.v > 0)
                 .sort((a, b) => b.v - a.v)
-                .map(r => '<div class="rel-row"><span class="rel-dot" style="background:' + RELIGION_COLORS[r.k] + '"></span><span class="rel-lbl">' + L[r.k] + '</span><span class="rel-val">' + r.v + '%</span></div>')
+                .map(r => '<div class="rel-row"><span class="rel-dot" style="background:' + RELIGION_COLORS[r.k] + '"></span><span class="rel-lbl">' + L[r.k] + '</span><span class="rel-val">' + r.v.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { maximumFractionDigits: 1 }) + ' %</span></div>')
                 .join('');
             const src = lang === 'de'
                 ? 'Quelle: Pew Research Center — Religionszugehörigkeit nach Ländern · 2020.'
@@ -3234,14 +3235,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 _religionData = await relResp.json();
                 const fc = topojson.feature(world, world.objects.countries);
                 const byNum = {};
+                const byAtlasName = {}; // Kosovo, Somaliland: no numeric id in world-atlas
                 const pad3 = v => String(v).padStart(3, '0'); // world-atlas ids are zero-padded (e.g. "004")
                 Object.keys(_religionData.countries).forEach(iso => {
                     const c = _religionData.countries[iso];
-                    byNum[pad3(c.num)] = iso;
+                    if (c.num != null) byNum[pad3(c.num)] = iso;
+                    if (c.atlasName) byAtlasName[c.atlasName] = iso;
+                });
+                // Antarctica has no data and its pole-enclosing ring breaks the antimeridian fix below
+                fc.features = fc.features.filter(ft => ft.id !== '010');
+                // Polygons crossing the antimeridian (Russia/Chukotka, Fiji) are drawn as a band across
+                // the whole map unless longitudes are made continuous within each ring.
+                const unwrapRing = ring => {
+                    for (let i = 1; i < ring.length; i++) {
+                        const d = ring[i][0] - ring[i - 1][0];
+                        if (d > 180) ring[i][0] -= 360;
+                        else if (d < -180) ring[i][0] += 360;
+                    }
+                };
+                fc.features.forEach(ft => {
+                    const g = ft.geometry;
+                    if (!g) return;
+                    if (g.type === 'Polygon') g.coordinates.forEach(unwrapRing);
+                    else if (g.type === 'MultiPolygon') g.coordinates.forEach(p => p.forEach(unwrapRing));
                 });
                 fc.features.forEach(ft => {
                     ft.properties = ft.properties || {};
-                    const iso = byNum[pad3(ft.id)];
+                    const iso = ft.id != null ? byNum[pad3(ft.id)] : byAtlasName[ft.properties.name];
                     const rec = iso ? _religionData.countries[iso] : null;
                     ft.properties.iso = iso || null;
                     ft.properties.top = rec ? rec.top : null;
@@ -3254,7 +3274,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 map.addLayer({
                     id: 'religion-fill', type: 'fill', source: 'religion-src',
                     layout: { visibility: 'visible' },
-                    paint: { 'fill-color': colorExpr, 'fill-opacity': 0.5, 'fill-outline-color': 'rgba(0,0,0,0.3)' }
+                    paint: { 'fill-color': colorExpr, 'fill-opacity': 0.6, 'fill-outline-color': 'rgba(0,0,0,0.3)' }
                 }, beforeId);
                 map.on('click', 'religion-fill', onReligionClick);
                 map.on('mouseenter', 'religion-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
