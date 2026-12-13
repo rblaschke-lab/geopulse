@@ -14,6 +14,7 @@ const i18n = {
         cat_realtime: 'REAL-TIME TRACKING', cat_geopolitics: 'GEOPOLITICS',
         cat_environment: 'ENVIRONMENT & SPACE',
         cat_society_layers: 'SOCIETY & CULTURE',
+        layer_grid: 'Power Mix Europe', desc_grid: 'Renewable share of electricity generation, average of the last full month. Click a country for the mix. Sources: Energy-Charts (Fraunhofer ISE), NESO.',
         layer_religion: 'Religious Affiliation', desc_religion: 'Largest religious group per country, coloured by tradition. Click a country for the full breakdown. Source: Pew Research Center, 2020.',
 
         layer_iss: 'ISS Tracker', desc_iss: 'International Space Station — orbits Earth every 90 minutes at 28,000 km/h.',
@@ -142,6 +143,7 @@ const i18n = {
         cat_realtime: 'ECHTZEIT-TRACKING', cat_geopolitics: 'GEOPOLITIK',
         cat_environment: 'UMWELT & WELTRAUM',
         cat_society_layers: 'GESELLSCHAFT & KULTUR',
+        layer_grid: 'Strommix Europa', desc_grid: 'Anteil erneuerbarer Energie an der Stromerzeugung, Mittel des letzten vollen Monats. Land anklicken für den Mix. Quellen: Energy-Charts (Fraunhofer ISE), NESO.',
         layer_religion: 'Religionszugehörigkeit', desc_religion: 'Größte Religionsgruppe je Land, nach Tradition eingefärbt. Land anklicken für die vollständige Aufschlüsselung. Quelle: Pew Research Center, 2020.',
 
         layer_iss: 'ISS Tracker', desc_iss: 'Internationale Raumstation — umkreist die Erde alle 90 Minuten mit 28.000 km/h.',

@@ -1,6 +1,8 @@
 # Refreshes the build-time data snapshots that the site serves from its own origin.
 #   data/fireballs.json — daily   (NASA CNEOS API has no CORS header)
 #   data/cameras.json   — monthly (open camera catalogues drift; see build-camera-index.mjs)
+#   data/grid_europe.json — monthly (previous month's power mix; Energy-Charts allows
+#                           only its own domain via CORS and 2 requests/min → ~18 min)
 # Commits only when a file actually changed; a push to master redeploys GitHub Pages.
 
 name: Refresh data snapshots
@@ -8,11 +10,15 @@ name: Refresh data snapshots
 on:
   schedule:
     - cron: '17 4 * * *'   # daily 04:17 UTC — fireballs
-    - cron: '41 3 1 * *'   # 1st of month 03:41 UTC — cameras
+    - cron: '41 3 1 * *'   # 1st of month 03:41 UTC — cameras, power mix
   workflow_dispatch:
     inputs:
       cameras:
         description: 'Also rebuild the camera index'
+        type: boolean
+        default: false
+      grid:
+        description: 'Also rebuild the power mix (previous month)'
         type: boolean
         default: false
 
@@ -26,7 +32,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +46,11 @@ jobs:
       - name: Cameras (monthly or on request)
         if: github.event.schedule == '41 3 1 * *' || inputs.cameras
         run: node scripts/build-camera-index.mjs
+
+      - name: Power mix Europe (monthly or on request)
+        if: github.event.schedule == '41 3 1 * *' || inputs.grid
+        continue-on-error: true   # a failed run keeps last month's file; must not block the commit
+        run: node scripts/build-grid-europe.mjs
 
       - name: Commit changes
         run: |

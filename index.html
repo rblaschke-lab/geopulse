@@ -84,7 +84,7 @@
 
     <script src="./fetchWrapper.js"></script>
     <script src="./config.js"></script>
-    <link rel="stylesheet" href="./style.css?v=3.3.0">
+    <link rel="stylesheet" href="./style.css?v=3.4.0">
 
     <!-- Service Worker registration -->
     <script>
@@ -627,6 +627,10 @@
                         <div class="layer-info"><span>⚛️ <span data-i18n="layer_nuclear">Nuclear Plants</span></span><p class="layer-desc" data-i18n="desc_nuclear">Operational nuclear power stations and their energy output worldwide.</p></div>
                         <label class="toggle-switch"><input type="checkbox" id="toggle-nuclear"><span class="slider"></span></label>
                     </div>
+                    <div class="control-item">
+                        <div class="layer-info"><span>🔌 <span data-i18n="layer_grid">Power Mix Europe</span></span><p class="layer-desc" data-i18n="desc_grid">Renewable share of electricity generation, average of the last full month. Click a country for the mix.</p></div>
+                        <label class="toggle-switch"><input type="checkbox" id="toggle-grid"><span class="slider"></span></label>
+                    </div>
                 </div>
             </div>
         </section>
@@ -945,21 +949,22 @@
         <span id="live-clock" title="Local Time" style="display:flex;align-items:center;height:28px;padding:0 12px;"></span>
     </div>
 
-    <script defer src="./i18n.js?v=3.3.0"></script>
-    <script defer src="./quiz_bank.js?v=3.3.0"></script>
-    <script defer src="./quiz.js?v=3.3.0"></script>
-    <script defer src="./audio.js?v=3.3.0"></script>
-    <script defer src="./wind.js?v=3.3.0"></script>
-    <script defer src="./main.js?v=3.3.0"></script>
-    <script defer src="./search.js?v=3.3.0"></script>
-    <script defer src="./widgets.js?v=3.3.0"></script>
+    <script defer src="./i18n.js?v=3.4.0"></script>
+    <script defer src="./quiz_bank.js?v=3.4.0"></script>
+    <script defer src="./quiz.js?v=3.4.0"></script>
+    <script defer src="./audio.js?v=3.4.0"></script>
+    <script defer src="./wind.js?v=3.4.0"></script>
+    <script defer src="./grid.js?v=3.4.0"></script>
+    <script defer src="./main.js?v=3.4.0"></script>
+    <script defer src="./search.js?v=3.4.0"></script>
+    <script defer src="./widgets.js?v=3.4.0"></script>
     <!-- Tour prose (~450 KB) is fetched on idle by tours_loader.js, not on first paint -->
-    <script defer src="./tours_loader.js?v=3.3.0"></script>
-    <script defer src="./permalink.js?v=3.3.0"></script>
-    <script defer src="./today.js?v=3.3.0"></script>
-    <script defer src="./teacher.js?v=3.3.0"></script>
-    <script defer src="./tour_library.js?v=3.3.0"></script>
-    <script defer src="./timelapse.js?v=3.3.0"></script>
-    <script defer src="./cite.js?v=3.3.0"></script>
+    <script defer src="./tours_loader.js?v=3.4.0"></script>
+    <script defer src="./permalink.js?v=3.4.0"></script>
+    <script defer src="./today.js?v=3.4.0"></script>
+    <script defer src="./teacher.js?v=3.4.0"></script>
+    <script defer src="./tour_library.js?v=3.4.0"></script>
+    <script defer src="./timelapse.js?v=3.4.0"></script>
+    <script defer src="./cite.js?v=3.4.0"></script>
 </body>
 </html>

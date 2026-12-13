@@ -47,7 +47,7 @@
 | Architecture | Vanilla JavaScript (no frameworks, no bundlers) |
 | Hosting | GitHub Pages (static, free) |
 | Audio | Web Audio API (procedural sound effects) |
-| Data Sources | USGS, NASA FIRMS/GIBS, NOAA, foto-webcam.eu, TfL Open Data, City of Austin, Caltrans, Fintraffic Digitraffic, HK Transport Department, DriveBC, 511 Ontario, NZ Transport Agency, WhereTheISS, Wikipedia |
+| Data Sources | USGS, NASA FIRMS/GIBS, NOAA, foto-webcam.eu, TfL Open Data, City of Austin, Caltrans, Fintraffic Digitraffic, HK Transport Department, DriveBC, 511 Ontario, NZ Transport Agency, WhereTheISS, Wikipedia, Energy-Charts (Fraunhofer ISE), NESO Carbon Intensity |
 
 > 📋 See [TECH_SPEC.md](TECH_SPEC.md) for the full technical specification, complexity analysis, and API inventory.
 

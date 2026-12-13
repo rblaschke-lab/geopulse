@@ -710,6 +710,14 @@ input:checked + .slider:before {
 .map-legend .ml-title { font-size: 0.55rem; letter-spacing: 1px; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
 .map-legend .ml-row { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; color: rgba(255,255,255,0.82); padding: 1px 0; }
 .map-legend .ml-foot { margin-top: 6px; font-size: 0.52rem; opacity: 0.45; }
+/* Strommix-Popup (grid.js) */
+.grid-popup h4 { margin: 0 0 4px; }
+.grid-popup .grid-share { margin: 0 0 6px; }
+.grid-popup .grid-row { display: grid; grid-template-columns: 74px 1fr 44px; align-items: center; gap: 6px; font-size: 0.72rem; padding: 1px 0; }
+.grid-popup .grid-bar { height: 7px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.grid-popup .grid-bar > span { display: block; height: 100%; }
+.grid-popup .grid-val { text-align: right; font-variant-numeric: tabular-nums; }
+.grid-popup .grid-meta { margin: 6px 0 0; font-size: 0.62rem; opacity: 0.6; }
 @media (max-width: 768px) { .map-legend { bottom: 74px; right: 8px; transform: scale(0.92); transform-origin: bottom right; } }
 
 /* MapLibre attribution — collapsed by default */
